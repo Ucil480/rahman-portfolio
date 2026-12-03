@@ -910,7 +910,7 @@
                         <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Username atau Email</label>
                         <div class="relative">
                             <i class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm"></i>
-                            <input type="text" id="adminUsername" placeholder="admin@rahman.dev atau admin" class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-cyan-400 focus:outline-none transition-colors" autocomplete="username" required>
+                            <input type="text" id="adminUsername" placeholder="username" class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-cyan-400 focus:outline-none transition-colors" autocomplete="username" required>
                         </div>
                     </div>
 
@@ -929,7 +929,7 @@
 
                     <div class="p-3.5 rounded-xl bg-blue-950/40 border border-blue-500/30 text-[11px] text-cyan-200 flex items-start gap-2.5">
                         <i class="fa-solid fa-shield-halved text-cyan-400 text-sm mt-0.5"></i>
-                        <span class="leading-relaxed">Sistem dilindungi pembatasan percobaan login (Rate Limiter) dan enkripsi otentikasi sesi token.</span>
+                        <span class="leading-relaxed">Masukkan username dan kata sandi administrator yang benar untuk melanjutkan.</span>
                     </div>
 
                     <button type="submit" id="loginSubmitBtn" class="w-full py-4 rounded-xl font-semibold text-sm uppercase tracking-wider bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 text-white shadow-[0_0_20px_rgba(34,211,238,0.35)] hover:shadow-[0_0_30px_rgba(34,211,238,0.6)] hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2">
@@ -941,8 +941,8 @@
                 <!-- Info Kredensial Default Terenkripsi -->
                 <div class="mt-8 pt-6 border-t border-white/10 text-center">
                     <p class="text-[11px] text-gray-400">
-                        Kredensial Pengujian Administrator: <br>
-                        <span class="text-cyan-400 font-mono font-medium">Username: admin</span> &bull; <span class="text-cyan-400 font-mono font-medium">Password: admin123</span>
+                        Kredensial Administrator: <br>
+                        <span class="text-cyan-400 font-mono font-medium">Hanya Pemilik Yang Boleh Login😛😛😛</span>
                     </p>
                 </div>
             </div>
@@ -1695,11 +1695,10 @@
             return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
         }
 
-        // Kredensial Administrator Terenkripsi (Hash SHA-256)
-        // admin / admin123 => hash: 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9
-        const ADMIN_SECURE_USER = 'admin';
-        const ADMIN_SECURE_EMAIL = 'admin@rahman.dev';
-        const ADMIN_PASSWORD_HASH = '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9';
+// Kredensial Administrator (Hash SHA-256)
+const ADMIN_SECURE_USER = 'ucil';
+const ADMIN_SECURE_EMAIL = 'abdurrahman.ar480@gmail.com';
+const ADMIN_PASSWORD_HASH = '5cb3c706bbf09d37b1c5479aea52b02c1a2c78d8a0fe42d56be974d23790a601';
 
         function checkAdminSession() {
             const sessionRaw = sessionStorage.getItem(STORAGE_KEY_AUTH) || localStorage.getItem(STORAGE_KEY_AUTH);
@@ -1779,17 +1778,9 @@
             document.getElementById('loginAlert').classList.add('hidden');
         }
 
-        // Proses Login & Rate Limiter
+        // Proses Login tanpa penguncian percobaan di browser
         async function handleAdminAuth(e) {
             e.preventDefault();
-
-            // Rate limiter check (Maks 5 percobaan gagal per 5 menit)
-            let attempts = JSON.parse(localStorage.getItem(STORAGE_KEY_ATTEMPTS) || '{"count": 0, "lockedUntil": 0}');
-            if (attempts.lockedUntil && Date.now() < attempts.lockedUntil) {
-                const sLeft = Math.ceil((attempts.lockedUntil - Date.now()) / 1000);
-                showLoginAlert('error', `Akses dibatasi sementara karena beberapa kali kegagalan login. Silakan tunggu ${sLeft} detik lagi.`);
-                return;
-            }
 
             const userInput = document.getElementById('adminUsername').value.trim();
             const passInput = document.getElementById('adminPassword').value;
@@ -1810,10 +1801,7 @@
                 const isPassValid = (computedHash === ADMIN_PASSWORD_HASH);
 
                 if (isUserValid && isPassValid) {
-                    // Reset attempt
-                    localStorage.removeItem(STORAGE_KEY_ATTEMPTS);
-
-                    // Buat Token Sesi Aman (Berlaku 3 Jam)
+                    // Buat Token Sesi (Berlaku 3 Jam)
                     const sessionData = {
                         token: 'SECURE_TOKEN_' + Math.random().toString(36).substring(2) + Date.now().toString(36),
                         username: 'Abdurrahman Nur Alfath',
@@ -1832,14 +1820,7 @@
                         navigateToAdmin();
                     }, 600);
                 } else {
-                    attempts.count += 1;
-                    if (attempts.count >= 5) {
-                        attempts.lockedUntil = Date.now() + (5 * 60 * 1000);
-                        showLoginAlert('error', 'Terlalu banyak percobaan gagal. Akun dibekukan selama 5 menit.');
-                    } else {
-                        showLoginAlert('error', `Username atau kata sandi tidak cocok. Sisa percobaan: ${5 - attempts.count}`);
-                    }
-                    localStorage.setItem(STORAGE_KEY_ATTEMPTS, JSON.stringify(attempts));
+                    showLoginAlert('error', 'Username atau kata sandi tidak cocok. Silakan periksa kembali.');
 
                     submitBtn.disabled = false;
                     btnText.textContent = 'MASUK KE DASHBOARD';
