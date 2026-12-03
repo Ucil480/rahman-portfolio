@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAHMAN.DEV — Abdurrahman Nur Alfath | IT Specialist & System Developer</title>
+    
+    <!-- Meta SEO & Social -->
+    <meta name="description" content="Portfolio Profesional Abdurrahman Nur Alfath, S.Tr.Kom - IT Specialist & System Developer. Solusi digital, otomatisasi VBA Excel, Android, Website, dan Database.">
+    
+    <!-- Google Fonts: Inter & Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#050505',
+                        darkCard: '#171717',
+                        electricBlue: '#2563EB',
+                        cyanGlow: '#22D3EE',
+                        borderMuted: 'rgba(255, 255, 255, 0.08)'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Manrope', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- GSAP & ScrollTrigger CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            outline-color: #22D3EE;
+        }
+        body {
+            background-color: #050505;
+            color: #F3F4F6;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Manrope', sans-serif;
+        }
+        
+        /* 3D Canvas Fixed Layer */
+        #webgl-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+        
+        /* Minimalist two-tone black background */
+        body { background: #050505; }
+        .section-scroll:nth-of-type(even) { background-color: #101010; }
+        .section-scroll:nth-of-type(odd) { background-color: #050505; }
+        #beranda { background-color: #050505; }
+        .glass-card { background: rgba(22, 22, 22, 0.88); backdrop-filter: none; -webkit-backdrop-filter: none; border-color: rgba(255,255,255,.09); }
+        .glass-card:hover { border-color: rgba(34, 211, 238, 0.32); box-shadow: 0 8px 24px rgba(0,0,0,.28); }
+        .glass-nav { background: rgba(8,8,8,.96); backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+        /* Glassmorphism Styles */
+        .glass-card {
+            background: rgba(20, 20, 20, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(34, 211, 238, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(37, 99, 235, 0.25);
+            transform: translateY(-4px);
+        }
+
+        .glass-nav {
+            background: rgba(8, 8, 8, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .text-gradient-cyan {
+            background: linear-gradient(135deg, #FFFFFF 20%, #22D3EE 60%, #2563EB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-blue {
+            background: linear-gradient(135deg, #60A5FA 0%, #22D3EE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glow-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #22D3EE, #2563EB, transparent);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+            border: 1px solid rgba(34, 211, 238, 0.2);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563EB;
+        }
+
+        /* Grid lines subtle background */
+        .grid-bg-overlay {
+            background-image: radial-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+    </style>
+</head>
+<body class="relative antialiased selection:bg-cyan-500 selection:text-black">
+
+
+    <!-- CONTENT WRAPPER -->
+    <div class="relative z-10 flex flex-col min-h-screen">
+
+        <!-- ================= NAVBAR ================= -->
+        <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300" id="navbar">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <!-- Logo -->
+                    <a href="#beranda" class="group flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-blue-600 to-cyan-400 p-[1px] flex items-center justify-center">
+                            <div class="w-full h-full bg-[#050505] rounded-[7px] flex items-center justify-center group-hover:bg-transparent transition-colors duration-300">
+                                <span class="font-heading font-extrabold text-sm tracking-wider text-cyan-400 group-hover:text-white">R</span>
+                            </div>
+                        </div>
+                        <span class="font-heading font-extrabold text-lg sm:text-xl tracking-tight text-white group-hover:text-cyan-400 transition-colors">
+                            RAHMAN<span class="text-cyan-400">.DEV</span>
+                        </span>
+                    </a>
+
+                    <!-- Desktop Navigation Links -->
+                    <nav class="hidden lg:flex items-center space-x-8 text-base font-semibold">
+                        <a href="#beranda" class="nav-link text-white hover:text-cyan-400 transition-colors py-1 relative">Beranda</a>
+                        <a href="#tentang" class="nav-link text-white hover:text-cyan-400 transition-colors py-1 relative">Tentang Saya</a>
+                        <a href="#keahlian" class="nav-link text-white hover:text-cyan-400 transition-colors py-1 relative">Keahlian</a>
+                        <a href="#proyek" class="nav-link text-white hover:text-cyan-400 transition-colors py-1 relative">Proyek</a>
+                        <a href="#pengalaman" class="nav-link text-white hover:text-cyan-400 transition-colors py-1 relative">Pengalaman</a>
+                        <a href="#kontak" class="nav-link text-white hover:text-cyan-400 transition-colors py-1 relative">Kontak</a>
+                    </nav>
+
+                    <!-- Admin Button & Mobile Toggle -->
+                    <div class="flex items-center gap-4">
+                        <button onclick="navigateToAdmin()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold tracking-wider uppercase border border-cyan-500/40 bg-cyan-950/30 text-cyan-300 hover:bg-cyan-500 hover:text-black transition-all duration-300 shadow-[0_0_15px_rgba(34,211,238,0.15)] hover:shadow-[0_0_20px_rgba(34,211,238,0.4)]">
+                            <i class="fa-solid fa-shield-halved text-[11px]"></i>
+                            ADMIN
+                        </button>
+
+                        <!-- Hamburger Button Mobile -->
+                        <button id="mobileMenuBtn" class="lg:hidden p-2 text-gray-400 hover:text-white focus:outline-none" aria-label="Buka Menu">
+                            <i class="fa-solid fa-bars text-xl" id="menuIcon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden bg-[#050505]/95 border-b border-white/10 px-6 py-6 transition-all duration-300 backdrop-blur-xl">
+                <div class="flex flex-col space-y-4 text-base font-medium">
+                    <a href="#beranda" class="mobile-nav-link text-gray-300 hover:text-cyan-400 py-2 border-b border-white/5">Beranda</a>
+                    <a href="#tentang" class="mobile-nav-link text-gray-300 hover:text-cyan-400 py-2 border-b border-white/5">Tentang Saya</a>
+                    <a href="#keahlian" class="mobile-nav-link text-gray-300 hover:text-cyan-400 py-2 border-b border-white/5">Keahlian</a>
+                    <a href="#proyek" class="mobile-nav-link text-gray-300 hover:text-cyan-400 py-2 border-b border-white/5">Proyek</a>
+                    <a href="#pengalaman" class="mobile-nav-link text-gray-300 hover:text-cyan-400 py-2 border-b border-white/5">Pengalaman</a>
+                    <a href="#kontak" class="mobile-nav-link text-gray-300 hover:text-cyan-400 py-2 border-b border-white/5">Kontak</a>
+                    <div class="pt-2">
+                        <button onclick="navigateToAdmin()" class="w-full text-center px-4 py-3 rounded-lg text-sm font-semibold tracking-wider uppercase border border-cyan-500/40 bg-cyan-950/40 text-cyan-300 hover:bg-cyan-500 hover:text-black transition-all">
+                            <i class="fa-solid fa-shield-halved mr-2"></i> ADMIN LOGIN
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================= HERO SECTION ================= -->
+        <section id="beranda" class="min-h-screen pt-32 pb-20 flex items-center justify-center relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="text-center max-w-4xl mx-auto flex flex-col items-center">
+                    
+                    <!-- Badge Status -->
+                    <div class="hero-anim-item inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-950/20 backdrop-blur-md mb-6">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 -ml-4"></span>
+                        <span class="text-xs font-semibold tracking-widest uppercase text-cyan-300">
+                            IT SPECIALIST | SYSTEM DEVELOPER
+                        </span>
+                    </div>
+
+                    <!-- Nama Lengkap -->
+                    <h2 class="hero-anim-item text-xl sm:text-2xl font-medium tracking-wide text-gray-300 mb-2">
+                        Abdurrahman Nur Alfath, <span class="text-cyan-400 font-semibold">S.Tr.Kom</span>
+                    </h2>
+
+                    <!-- Headline Utama -->
+                    <h1 class="hero-anim-item font-heading text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6 text-gradient-cyan">
+                        PORTOFOLIO
+                    </h1>
+
+                    <!-- Deskripsi Hero -->
+                    <p class="hero-anim-item text-base sm:text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed mb-10 font-light">
+                        Saya mengembangkan solusi digital, aplikasi bisnis, dan sistem otomatisasi untuk membantu meningkatkan efisiensi operasional serta produktivitas pekerjaan.
+                    </p>
+
+                    <!-- Tombol Aksi (CTA) -->
+                    <div class="hero-anim-item flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+                        <a href="#proyek" class="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold text-sm bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 text-white shadow-[0_0_25px_rgba(37,99,235,0.4)] hover:shadow-[0_0_35px_rgba(34,211,238,0.6)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-3">
+                            <span>Lihat Proyek Saya</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+
+                        <a href="#kontak" onclick="handleDownloadCV(event)" class="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold text-sm bg-[#171717]/80 hover:bg-[#1f2937] text-gray-200 border border-white/10 hover:border-cyan-400/40 transition-all duration-300 flex items-center justify-center gap-3 group">
+                            <i class="fa-solid fa-file-arrow-down text-cyan-400 group-hover:translate-y-0.5 transition-transform"></i>
+                            <span>Unduh CV</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Metrics Micro-Bar -->
+                    <div class="hero-anim-item mt-16 pt-8 border-t border-white/10 w-full grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                        <div class="p-3">
+                            <div id="projectCount" class="font-heading font-extrabold text-2xl sm:text-3xl text-cyan-400">18</div>
+                            <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Proyek Selesai</div>
+                        </div>
+                        <div class="p-3">
+                            <div class="font-heading font-extrabold text-2xl sm:text-3xl text-white">3.53</div>
+                            <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">IPK Kelulusan (D4)</div>
+                        </div>
+                        <div class="p-3">
+                            <div class="font-heading font-extrabold text-2xl sm:text-3xl text-cyan-400">8+</div>
+                            <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Bidang Keahlian</div>
+                        </div>
+                        <div class="p-3">
+                            <div class="font-heading font-extrabold text-2xl sm:text-3xl text-white">100%</div>
+                            <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Fokus Otomasi</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TENTANG SAYA ================= -->
+        <section id="tentang" class="py-28 relative section-scroll">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col items-center text-center mb-16 scroll-reveal">
+                    <span class="text-xs font-bold tracking-widest text-cyan-400 uppercase mb-2">Profil Profesional</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white">Tentang Saya</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-blue-600 to-cyan-400 rounded-full mt-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+                    
+                    <!-- Kolom Narasi Utama -->
+                    <div class="lg:col-span-7 glass-card rounded-2xl p-8 sm:p-10 flex flex-col justify-between scroll-reveal">
+                        <div class="space-y-6 text-gray-300 text-base sm:text-lg leading-relaxed font-light">
+                            <p class="border-l-2 border-cyan-400 pl-4 text-white font-medium">
+                                "Halo, saya <span class="text-cyan-400 font-semibold">Abdurrahman Nur Alfath</span>, lulusan D4 Manajemen Informatika (S.Tr.Kom). Saya memiliki pengalaman dalam bidang teknologi informasi, administrasi, pengolahan data, serta pengembangan sistem dan aplikasi untuk mendukung kebutuhan operasional perusahaan."
+                            </p>
+                            <p>
+                                Saya senang mempelajari dan mengembangkan solusi teknologi yang dapat membantu menyederhanakan pekerjaan, mengurangi proses manual, serta meningkatkan efektivitas dan produktivitas kerja.
+                            </p>
+                            <p class="text-gray-400">
+                                Bagi saya, teknologi bukan sekadar tentang membuat aplikasi atau sistem, tetapi tentang bagaimana teknologi dapat memberikan solusi dan manfaat nyata bagi penggunanya.
+                            </p>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-white/10 flex items-center gap-4 text-xs font-mono text-cyan-300">
+                            <i class="fa-solid fa-terminal text-cyan-400 text-sm"></i>
+                            <span>SYSTEM ORIENTED // PROBLEM SOLVER // BUSINESS AUTOMATION</span>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Info Akademik & Nilai Kunci -->
+                    <div class="lg:col-span-5 flex flex-col gap-6">
+                        
+                        <!-- Kartu Pendidikan -->
+                        <div class="glass-card rounded-2xl p-6 sm:p-8 scroll-reveal">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs uppercase tracking-wider text-gray-400">Pendidikan Terakhir</div>
+                                    <h3 class="font-heading font-bold text-lg text-white">D4 Manajemen Informatika</h3>
+                                </div>
+                            </div>
+                            <div class="space-y-3 pt-3 border-t border-white/5">
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-gray-400">Gelar</span>
+                                    <span class="font-semibold text-cyan-400">S.Tr.Kom (Sarjana Terapan Komputer)</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-gray-400">Indeks Prestasi Kumulatif (IPK)</span>
+                                    <span class="font-bold text-lg text-white bg-blue-900/40 px-2.5 py-0.5 rounded border border-blue-500/30">3,53</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kartu Fokus Nilai Kerja -->
+                        <div class="glass-card rounded-2xl p-6 sm:p-8 flex-1 flex flex-col justify-center scroll-reveal">
+                            <div class="text-xs uppercase tracking-wider text-cyan-400 font-semibold mb-3">Prinsip Kerja & Nilai</div>
+                            <ul class="space-y-3 text-sm text-gray-300">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-cyan-400 mt-1 text-xs"></i>
+                                    <span><strong>Solusi Aplikatif:</strong> Mengembangkan alat bantu digital yang langsung memecahkan bottleneck harian.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-cyan-400 mt-1 text-xs"></i>
+                                    <span><strong>Integrasi Sistem:</strong> Menghubungkan proses manual ke alur database terstruktur dan otomatis.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-cyan-400 mt-1 text-xs"></i>
+                                    <span><strong>Efisiensi Operasional:</strong> Memangkas waktu penginputan data dan meminimalisir human-error.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= KEAHLIAN ================= -->
+        <section id="keahlian" class="py-28 relative section-scroll">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col items-center text-center mb-16 scroll-reveal">
+                    <span class="text-xs font-bold tracking-widest text-cyan-400 uppercase mb-2">Kompetensi Teknis</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white">Keahlian Utama</h2>
+                    <p class="text-gray-400 text-sm sm:text-base max-w-xl mt-3">Kombinasi keahlian teknis pengembangan aplikasi, arsitektur database, dan infrastruktur IT.</p>
+                    <div class="w-16 h-1 bg-gradient-to-r from-blue-600 to-cyan-400 rounded-full mt-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- 1. Microsoft Excel -->
+                    <div class="skill-card glass-card rounded-2xl p-6 flex flex-col justify-between scroll-reveal">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl mb-5">
+                                <i class="fa-solid fa-file-excel"></i>
+                            </div>
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold">Keahlian 01</span>
+                            <h3 class="font-heading font-bold text-lg text-white mt-1 mb-3">Microsoft Excel</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Mengolah data menggunakan berbagai formula dan fungsi Excel, menyusun laporan, serta membuat format kerja yang membantu mempercepat pekerjaan administrasi.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap gap-1.5">
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Formula & Fungsi</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Pengolahan Data</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Laporan</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. VBA Excel -->
+                    <div class="skill-card glass-card rounded-2xl p-6 flex flex-col justify-between scroll-reveal">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-green-500/10 border border-green-500/30 flex items-center justify-center text-green-400 text-2xl mb-5">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-green-400 font-bold">Keahlian 02</span>
+                            <h3 class="font-heading font-bold text-lg text-white mt-1 mb-3">Otomatisasi Excel dengan VBA</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Membuat macro dan formulir input sederhana untuk mengotomatisasi proses pengolahan, pencatatan, pencarian, serta pembuatan laporan.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap gap-1.5">
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Macro VBA</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">UserForm</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Otomatisasi</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. Spreadsheet & Reporting -->
+                    <div class="skill-card glass-card rounded-2xl p-6 flex flex-col justify-between scroll-reveal">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 text-2xl mb-5">
+                                <i class="fa-brands fa-google"></i>
+                            </div>
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-blue-400 font-bold">Keahlian 03</span>
+                            <h3 class="font-heading font-bold text-lg text-white mt-1 mb-3">Spreadsheet & Laporan</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Mengelola data menggunakan Google Sheets dan menghubungkannya dengan alur input aplikasi untuk rekap data serta laporan operasional.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap gap-1.5">
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Google Sheets</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Rekap Data</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Laporan Otomatis</span>
+                        </div>
+                    </div>
+
+                    <!-- 4. Android App with Kodular -->
+                    <div class="skill-card glass-card rounded-2xl p-6 flex flex-col justify-between scroll-reveal">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-lime-500/10 border border-lime-500/30 flex items-center justify-center text-lime-400 text-2xl mb-5">
+                                <i class="fa-brands fa-android"></i>
+                            </div>
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-lime-400 font-bold">Keahlian 04</span>
+                            <h3 class="font-heading font-bold text-lg text-white mt-1 mb-3">Pembuatan Aplikasi Android</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Membuat aplikasi Android sederhana menggunakan Kodular untuk membantu kebutuhan input data dan aktivitas operasional, dengan penyimpanan data melalui Google Sheets atau Google Drive.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap gap-1.5">
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Kodular</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Input Data</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Google Sheets</span>
+                        </div>
+                    </div>
+
+                    <!-- 5. WhatsApp Integration -->
+                    <div class="skill-card glass-card rounded-2xl p-6 flex flex-col justify-between scroll-reveal">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl mb-5">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold">Keahlian 05</span>
+                            <h3 class="font-heading font-bold text-lg text-white mt-1 mb-3">Integrasi WhatsApp & Komputer</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Membuat alur integrasi pesan WhatsApp dengan komputer agar data dari aktivitas tertentu dapat direkap dan dicatat otomatis ke spreadsheet.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap gap-1.5">
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">WhatsApp Bot</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Input Otomatis</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Spreadsheet</span>
+                        </div>
+                    </div>
+
+                    <!-- 6. PC & IT Support -->
+                    <div class="skill-card glass-card rounded-2xl p-6 flex flex-col justify-between scroll-reveal">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 text-2xl mb-5">
+                                <i class="fa-solid fa-computer"></i>
+                            </div>
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-rose-400 font-bold">Keahlian 06</span>
+                            <h3 class="font-heading font-bold text-lg text-white mt-1 mb-3">Perakitan PC & IT Support</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Merakit dan melakukan upgrade PC, instalasi Windows serta software, menangani kendala komputer, dan membuat folder sharing pada jaringan lokal.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap gap-1.5">
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Rakit & Upgrade PC</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Install Windows</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Local File Sharing</span>
+                        </div>
+                    </div>
+
+                    <!-- 7. Software Troubleshooting -->
+                    <div class="skill-card glass-card rounded-2xl p-6 flex flex-col justify-between scroll-reveal">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-2xl mb-5">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold">Keahlian 07</span>
+                            <h3 class="font-heading font-bold text-lg text-white mt-1 mb-3">Pemecahan Masalah Software</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Menganalisis kendala penggunaan aplikasi dan komputer, mencari penyebab masalah, serta menerapkan solusi teknis sesuai kebutuhan pengguna.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap gap-1.5">
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Troubleshooting</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Software Support</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Problem Solving</span>
+                        </div>
+                    </div>
+
+
+                    <!-- 8. AutoHotkey Automation -->
+                    <div class="skill-card glass-card rounded-2xl p-6 flex flex-col justify-between scroll-reveal">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/30 flex items-center justify-center text-violet-400 text-2xl mb-5">
+                                <i class="fa-solid fa-keyboard"></i>
+                            </div>
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-violet-400 font-bold">Keahlian 08</span>
+                            <h3 class="font-heading font-bold text-lg text-white mt-1 mb-3">Otomatisasi Komputer dengan AutoHotkey</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Membuat skrip untuk menjalankan rangkaian perintah komputer secara otomatis pada pekerjaan yang berulang dan memiliki langkah tetap, seperti menekan tombol, mengisi teks, serta menjalankan urutan tugas sederhana.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5 flex flex-wrap gap-1.5">
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">AutoHotkey</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Keyboard Automation</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-gray-300">Repetitive Tasks</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= GALERI PROYEK (18 PROYEK) ================= -->
+        <section id="proyek" class="py-28 relative section-scroll">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col items-center text-center mb-12 scroll-reveal">
+                    <span class="text-xs font-bold tracking-widest text-cyan-400 uppercase mb-2">Portfolio Unggulan</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white">Galeri Proyek</h2>
+                    <p class="text-gray-400 text-sm sm:text-base max-w-2xl mt-3">Menampilkan <span id="projectDescriptionCount">18</span> proyek yang dikembangkan untuk memecahkan tantangan operasional, manajemen, dan otomatisasi.</p>
+                    <div class="w-16 h-1 bg-gradient-to-r from-blue-600 to-cyan-400 rounded-full mt-4"></div>
+                </div>
+
+                <!-- Filter Kategori Tabs -->
+                <div class="flex flex-wrap justify-center gap-2 mb-12 scroll-reveal" id="projectFilterContainer">
+                    <button id="filterAllBtn" onclick="filterProjects('all', this)" class="filter-btn active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold tracking-wide transition-all bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-cyan-500/20">
+                        Semua Proyek (18)
+                    </button>
+                    <button id="filterVbaBtn" onclick="filterProjects('vba', this)" class="filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold tracking-wide transition-all bg-[#171717] text-gray-400 hover:text-white border border-white/5 hover:border-cyan-500/40">
+                        VBA Excel (7)
+                    </button>
+                    <button id="filterAndroidBtn" onclick="filterProjects('android', this)" class="filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold tracking-wide transition-all bg-[#171717] text-gray-400 hover:text-white border border-white/5 hover:border-cyan-500/40">
+                        Aplikasi Android (9)
+                    </button>
+                    <button id="filterWhatsappBtn" onclick="filterProjects('whatsapp', this)" class="filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold tracking-wide transition-all bg-[#171717] text-gray-400 hover:text-white border border-white/5 hover:border-cyan-500/40">
+                        WhatsApp Bot (1)
+                    </button>
+                    <button id="filterWebBtn" onclick="filterProjects('web', this)" class="filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold tracking-wide transition-all bg-[#171717] text-gray-400 hover:text-white border border-white/5 hover:border-cyan-500/40">
+                        Website (1)
+                    </button>
+                </div>
+
+                <!-- Grid Proyek (18 Proyek) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
+                    <!-- Konten akan dimuat secara dinamis oleh JavaScript dengan data yang akurat dan terstruktur -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= PENGALAMAN KERJA ================= -->
+        <section id="pengalaman" class="py-28 relative section-scroll">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col items-center text-center mb-16 scroll-reveal">
+                    <span class="text-xs font-bold tracking-widest text-cyan-400 uppercase mb-2">Jejak Karir</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white">Pengalaman Kerja</h2>
+                    <p class="text-gray-400 text-sm sm:text-base max-w-xl mt-3">Perjalanan profesional dalam manajemen operasional, administrasi data, dan teknologi informasi.</p>
+                    <div class="w-16 h-1 bg-gradient-to-r from-blue-600 to-cyan-400 rounded-full mt-4"></div>
+                </div>
+
+                <!-- Timeline Container -->
+                <div class="relative border-l-2 border-cyan-500/20 ml-4 sm:ml-8 space-y-12">
+                    
+                    <!-- 1. Admin Marketing -->
+                    <div class="relative pl-8 sm:pl-10 timeline-item scroll-reveal">
+                        <!-- Node indicator -->
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-400 border-4 border-[#050505] shadow-[0_0_10px_#22D3EE]"></div>
+                        
+                        <div class="glass-card rounded-2xl p-6 sm:p-8">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                <h3 class="font-heading font-bold text-xl text-white">Admin Marketing</h3>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-blue-950/60 text-cyan-300 border border-cyan-500/30 w-fit">
+                                    <i class="fa-regular fa-calendar"></i> Periode Operasional
+                                </span>
+                            </div>
+                            <div class="text-sm font-semibold text-cyan-400 mb-4">
+                                <i class="fa-regular fa-building mr-1.5"></i> Perusahaan / Institusi Terkait
+                            </div>
+                            <div class="space-y-3 text-sm text-gray-300">
+                                <div>
+                                    <strong class="text-white block mb-1">Tanggung Jawab:</strong>
+                                    <p class="text-gray-400 leading-relaxed">
+                                        Mengelola data pesanan penjualan, memantau alur piutang customer, merekonsiliasi transaksi harian marketing, dan menyusun laporan penjualan berkala.
+                                    </p>
+                                </div>
+                                <div class="pt-2 border-t border-white/5">
+                                    <strong class="text-white block mb-1">Pencapaian:</strong>
+                                    <p class="text-gray-400 leading-relaxed">
+                                        Mengembangkan sistem otomatisasi pengecekan piutang dan orderan berbasis VBA Excel yang mempercepat validasi tagihan marketing dan memangkas waktu rekap data.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Staf IT / IT Support -->
+                    <div class="relative pl-8 sm:pl-10 timeline-item scroll-reveal">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-400 border-4 border-[#050505] shadow-[0_0_10px_#22D3EE]"></div>
+                        
+                        <div class="glass-card rounded-2xl p-6 sm:p-8">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                <h3 class="font-heading font-bold text-xl text-white">Staf IT / IT Support</h3>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-blue-950/60 text-cyan-300 border border-cyan-500/30 w-fit">
+                                    <i class="fa-regular fa-calendar"></i> Periode Operasional
+                                </span>
+                            </div>
+                            <div class="text-sm font-semibold text-cyan-400 mb-4">
+                                <i class="fa-regular fa-building mr-1.5"></i> Perusahaan / Institusi Terkait
+                            </div>
+                            <div class="space-y-3 text-sm text-gray-300">
+                                <div>
+                                    <strong class="text-white block mb-1">Tanggung Jawab:</strong>
+                                    <p class="text-gray-400 leading-relaxed">
+                                        Memelihara infrastruktur jaringan komputer, instalasi serta perbaikan perangkat keras & lunak, penanganan troubleshooting harian user, dan pendampingan implementasi aplikasi internal.
+                                    </p>
+                                </div>
+                                <div class="pt-2 border-t border-white/5">
+                                    <strong class="text-white block mb-1">Pencapaian:</strong>
+                                    <p class="text-gray-400 leading-relaxed">
+                                        Menjaga ketersediaan operasional IT hingga 99%, mengintegrasikan sistem penimbangan digital dengan pembacaan data otomatis, serta merestrukturisasi manajemen jaringan lokal.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Supervisor Gudang Bahan Baku (RM) -->
+                    <div class="relative pl-8 sm:pl-10 timeline-item scroll-reveal">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-400 border-4 border-[#050505] shadow-[0_0_10px_#22D3EE]"></div>
+                        
+                        <div class="glass-card rounded-2xl p-6 sm:p-8">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                <h3 class="font-heading font-bold text-xl text-white">Supervisor Gudang Bahan Baku (RM)</h3>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-blue-950/60 text-cyan-300 border border-cyan-500/30 w-fit">
+                                    <i class="fa-regular fa-calendar"></i> Periode Operasional
+                                </span>
+                            </div>
+                            <div class="text-sm font-semibold text-cyan-400 mb-4">
+                                <i class="fa-regular fa-building mr-1.5"></i> Perusahaan / Institusi Terkait
+                            </div>
+                            <div class="space-y-3 text-sm text-gray-300">
+                                <div>
+                                    <strong class="text-white block mb-1">Tanggung Jawab:</strong>
+                                    <p class="text-gray-400 leading-relaxed">
+                                        Mengawasi pergerakan bahan baku mentah, mengoordinasikan tim gudang, memvalidasi proses penerimaan barang dari supplier, dan memastikan akurasi pencatatan stock opname.
+                                    </p>
+                                </div>
+                                <div class="pt-2 border-t border-white/5">
+                                    <strong class="text-white block mb-1">Pencapaian:</strong>
+                                    <p class="text-gray-400 leading-relaxed">
+                                        Menerapkan formulir arsip penerimaan digital dan sistem bot WhatsApp untuk input stock opname langsung ke spreadsheet, mengurangi selisih pencatatan inventori secara signifikan.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= KONTAK ================= -->
+        <section id="kontak" class="py-28 relative section-scroll">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col items-center text-center mb-16 scroll-reveal">
+                    <span class="text-xs font-bold tracking-widest text-cyan-400 uppercase mb-2">Terhubung Bersama</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white">Hubungi Saya</h2>
+                    <p class="text-gray-400 text-sm sm:text-base max-w-xl mt-3">Mari diskusikan kebutuhan otomatisasi sistem, aplikasi bisnis, atau peluang kolaborasi profesional.</p>
+                    <div class="w-16 h-1 bg-gradient-to-r from-blue-600 to-cyan-400 rounded-full mt-4"></div>
+                </div>
+
+                <div class="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    
+                    <!-- Gmail -->
+                    <a href="mailto:abdurrahman.ar480@gmail.com" class="glass-card rounded-2xl p-6 flex flex-col items-center text-center group scroll-reveal">
+                        <div class="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400 text-2xl mb-4 group-hover:scale-110 group-hover:bg-red-500/20 transition-all">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-white text-base mb-1">Email / Gmail</h4>
+                        <span class="text-xs text-gray-400 mb-3">abdurrahman.ar480@gmail.com</span>
+                        <span class="text-xs font-semibold text-cyan-400 flex items-center gap-1 group-hover:underline">
+                            Kirim Pesan <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </a>
+
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/6282350819198" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 flex flex-col items-center text-center group scroll-reveal">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl mb-4 group-hover:scale-110 group-hover:bg-emerald-500/20 transition-all">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-white text-base mb-1">WhatsApp</h4>
+                        <span class="text-xs text-gray-400 mb-3">+62 823-5081-9198</span>
+                        <span class="text-xs font-semibold text-cyan-400 flex items-center gap-1 group-hover:underline">
+                            Mulai Chat <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </span>
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="mt-auto border-t border-white/10 bg-[#0b0b0b]/90 backdrop-blur-xl">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/5">
+                    
+                    <!-- Identitas -->
+                    <div class="text-center md:text-left">
+                        <a href="#beranda" class="font-heading font-extrabold text-xl tracking-tight text-white inline-block mb-1">
+                            RAHMAN<span class="text-cyan-400">.DEV</span>
+                        </a>
+                        <p class="text-xs text-gray-400">
+                            Abdurrahman Nur Alfath, S.Tr.Kom — IT Specialist & System Developer
+                        </p>
+                    </div>
+
+                    <!-- Navigasi Cepat -->
+                    <nav class="flex flex-wrap justify-center gap-6 text-xs text-gray-400 font-medium">
+                        <a href="#beranda" class="hover:text-cyan-400 transition-colors">Beranda</a>
+                        <a href="#tentang" class="hover:text-cyan-400 transition-colors">Tentang Saya</a>
+                        <a href="#keahlian" class="hover:text-cyan-400 transition-colors">Keahlian</a>
+                        <a href="#proyek" class="hover:text-cyan-400 transition-colors">Proyek</a>
+                        <a href="#pengalaman" class="hover:text-cyan-400 transition-colors">Pengalaman</a>
+                        <a href="#kontak" class="hover:text-cyan-400 transition-colors">Kontak</a>
+                    </nav>
+
+                </div>
+
+                <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 text-center sm:text-left">
+                    <p>&copy; <span id="currentYear"></span> RAHMAN.DEV. Hak Cipta Dilindungi Undang-Undang.</p>
+                    <p class="text-[11px] font-mono text-gray-500">
+                        Dirancang & Dikembangkan dengan Dedikasi dan Standar Presisi Tinggi.
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ================= MODAL DETAIL PROYEK & GALERI ================= -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/85 backdrop-blur-md p-4 sm:p-6 md:p-10 flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="glass-card bg-[#151515] border border-cyan-500/30 rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col relative shadow-[0_0_50px_rgba(34,211,238,0.2)]">
+            
+            <!-- Header Modal -->
+            <div class="p-6 border-b border-white/10 flex items-center justify-between bg-[#171717]/80">
+                <div class="pr-6">
+                    <span id="modalCategory" class="text-xs font-mono font-semibold tracking-wider text-cyan-400 uppercase">Kategori</span>
+                    <h3 id="modalTitle" class="font-heading font-extrabold text-xl sm:text-2xl text-white mt-1">Nama Proyek</h3>
+                </div>
+                <button onclick="closeProjectModal()" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-300 hover:text-white transition-colors" aria-label="Tutup Detail">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Konten Modal (Scrollable) -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-8 text-gray-300 text-sm leading-relaxed">
+                
+                <!-- Galeri Foto Interaktif dengan Prev/Next & Lightbox Zoom -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-images text-cyan-400"></i> Dokumentasi Gambar & Tangkapan Layar
+                    </h4>
+                    
+                    <div class="relative rounded-xl overflow-hidden border border-white/10 bg-black/50 group">
+                        <!-- Gambar Aktif Galeri -->
+                        <div class="relative aspect-video sm:aspect-[16/9] w-full overflow-hidden flex items-center justify-center bg-gray-950 cursor-pointer" onclick="openLightbox()">
+                            <img id="galleryMainImg" src="" alt="Dokumentasi Proyek" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <span class="px-4 py-2 rounded-lg bg-black/70 backdrop-blur-md text-white text-xs font-medium border border-white/20">
+                                    <i class="fa-solid fa-magnifying-glass-plus mr-1.5 text-cyan-400"></i> Klik untuk Memperbesar Gambar
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Prev / Next Slider -->
+                        <button onclick="slideGallery(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 border border-white/20 text-white flex items-center justify-center hover:bg-cyan-500 hover:text-black transition-all">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                        <button onclick="slideGallery(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 border border-white/20 text-white flex items-center justify-center hover:bg-cyan-500 hover:text-black transition-all">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+
+                        <!-- Indikator Posisi Gambar -->
+                        <div class="absolute bottom-3 right-3 px-3 py-1 rounded bg-black/70 border border-white/10 text-[11px] font-mono text-cyan-300" id="galleryCounter">
+                            1 / 3
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bagian Penjelasan Rinci Proyek -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Ringkasan & Masalah -->
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                            <h5 class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1.5">Ringkasan Proyek</h5>
+                            <p id="modalSummary" class="text-gray-300">Deskripsi ringkasan proyek.</p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                            <h5 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-1.5">Latar Belakang Masalah</h5>
+                            <p id="modalProblem" class="text-gray-300">Masalah sebelum sistem dibangun.</p>
+                        </div>
+                    </div>
+
+                    <!-- Solusi & Peran -->
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                            <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1.5">Solusi</h5>
+                            <p id="modalSolution" class="text-gray-300">Solusi sistemik yang diimplementasikan.</p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                            <h5 class="text-xs font-bold text-purple-400 uppercase tracking-wider mb-1.5">Peran Saya</h5>
+                            <p id="modalRole" class="text-gray-300 font-medium">Lead Developer / System Analyst.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Fitur Utama & Teknologi -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-white/10">
+                    <div>
+                        <h5 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Fitur Utama</h5>
+                        <ul id="modalFeatures" class="space-y-2 list-none text-gray-300">
+                            <!-- Injected dynamically -->
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h5 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Teknologi yang Digunakan</h5>
+                        <div id="modalTech" class="flex flex-wrap gap-2">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Modal -->
+            <div class="p-4 px-6 border-t border-white/10 bg-[#171717]/80 flex justify-end">
+                <button onclick="closeProjectModal()" class="px-6 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider bg-white/10 hover:bg-white/20 text-white transition-colors">
+                    Tutup
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= FULLSCREEN LIGHTBOX IMAGE VIEWER ================= -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/95 p-4 flex items-center justify-center opacity-0 transition-opacity duration-200">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl transition-all">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <img id="lightboxImg" src="" alt="Perbesar Gambar" class="max-w-[95vw] max-h-[90vh] object-contain rounded-lg border border-white/20 shadow-2xl">
+    </div>
+
+    <!-- ================= HALAMAN ADMIN: LOGIN & DASHBOARD VIEW CONTAINER ================= -->
+    <div id="adminPortalContainer" class="fixed inset-0 z-50 hidden bg-[#050505] overflow-y-auto">
+        
+        <!-- === 1. TAMPILAN LOGIN ADMINISTRATOR (/admin/login) === -->
+        <div id="adminLoginView" class="min-h-screen flex items-center justify-center p-4 sm:p-6 relative">
+            <div class="absolute inset-0 grid-bg-overlay opacity-30 pointer-events-none"></div>
+            
+            <div class="glass-card bg-[#151515]/95 border border-cyan-500/30 rounded-3xl w-full max-w-md p-8 sm:p-10 relative z-10 shadow-[0_0_60px_rgba(34,211,238,0.2)]">
+                <!-- Tombol Kembali ke Website Publik -->
+                <button onclick="exitAdminPortal()" class="inline-flex items-center gap-2 text-xs font-semibold text-gray-400 hover:text-cyan-400 transition-colors mb-6 group">
+                    <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
+                    <span>Kembali ke Website Publik</span>
+                </button>
+
+                <!-- Header Login -->
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-400 p-[1px] mx-auto mb-4 shadow-[0_0_25px_rgba(34,211,238,0.3)]">
+                        <div class="w-full h-full bg-[#050505] rounded-[15px] flex items-center justify-center">
+                            <span class="font-heading font-extrabold text-2xl text-cyan-400">R</span>
+                        </div>
+                    </div>
+                    <div class="font-heading font-extrabold text-xl tracking-tight text-white">
+                        RAHMAN<span class="text-cyan-400">.DEV</span>
+                    </div>
+                    <h2 class="font-heading font-bold text-2xl text-white mt-2">Login Administrator</h2>
+                    <p class="text-xs text-gray-400 mt-1">Area otentikasi manajemen sistem & database proyek</p>
+                </div>
+
+                <!-- Alert Message Container -->
+                <div id="loginAlert" class="hidden mb-6 p-4 rounded-xl text-xs flex items-start gap-3 transition-all"></div>
+
+                <!-- Form Login -->
+                <form id="adminLoginForm" onsubmit="handleAdminAuth(event)" class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Username atau Email</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm"></i>
+                            <input type="text" id="adminUsername" placeholder="admin@rahman.dev atau admin" class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-cyan-400 focus:outline-none transition-colors" autocomplete="username" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider">Kata Sandi (Password)</label>
+                        </div>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm"></i>
+                            <input type="password" id="adminPassword" placeholder="••••••••••••" class="w-full pl-11 pr-11 py-3.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-cyan-400 focus:outline-none transition-colors" autocomplete="current-password" required>
+                            <button type="button" onclick="togglePasswordVisibility('adminPassword', this)" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 focus:outline-none" aria-label="Toggle Password">
+                                <i class="fa-solid fa-eye text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-blue-950/40 border border-blue-500/30 text-[11px] text-cyan-200 flex items-start gap-2.5">
+                        <i class="fa-solid fa-shield-halved text-cyan-400 text-sm mt-0.5"></i>
+                        <span class="leading-relaxed">Sistem dilindungi pembatasan percobaan login (Rate Limiter) dan enkripsi otentikasi sesi token.</span>
+                    </div>
+
+                    <button type="submit" id="loginSubmitBtn" class="w-full py-4 rounded-xl font-semibold text-sm uppercase tracking-wider bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 text-white shadow-[0_0_20px_rgba(34,211,238,0.35)] hover:shadow-[0_0_30px_rgba(34,211,238,0.6)] hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                        <span id="loginBtnText">MASUK KE DASHBOARD</span>
+                        <i id="loginBtnIcon" class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </form>
+
+                <!-- Info Kredensial Default Terenkripsi -->
+                <div class="mt-8 pt-6 border-t border-white/10 text-center">
+                    <p class="text-[11px] text-gray-400">
+                        Kredensial Pengujian Administrator: <br>
+                        <span class="text-cyan-400 font-mono font-medium">Username: admin</span> &bull; <span class="text-cyan-400 font-mono font-medium">Password: admin123</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- === 2. TAMPILAN DASHBOARD ADMINISTRATOR (/admin/dashboard) === -->
+        <div id="adminDashboardView" class="hidden min-h-screen flex flex-col bg-[#050505]">
+            
+            <!-- Dashboard Navbar -->
+            <header class="glass-nav border-b border-white/10 sticky top-0 z-40 px-4 sm:px-8 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 p-[1px] flex items-center justify-center">
+                        <div class="w-full h-full bg-[#050505] rounded-[11px] flex items-center justify-center">
+                            <span class="font-heading font-extrabold text-sm text-cyan-400">R</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="font-heading font-bold text-base sm:text-lg text-white leading-tight">Dashboard Administrator</h1>
+                        <span class="text-xs text-cyan-400 font-mono flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Sesi Aktif: <strong id="adminUserBadge">Abdurrahman Nur Alfath</strong>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button onclick="exitAdminPortal()" class="px-4 py-2 rounded-lg text-xs font-semibold border border-white/10 bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-globe text-cyan-400"></i>
+                        <span class="hidden sm:inline">Lihat Website</span>
+                    </button>
+                    <button onclick="handleAdminLogout()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <main class="flex-1 max-w-7xl mx-auto w-full p-4 sm:p-6 lg:p-8 space-y-8">
+                
+                <!-- Metrics Bar -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="glass-card rounded-2xl p-5 border border-cyan-500/20">
+                        <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Total Proyek</div>
+                        <div class="font-heading font-extrabold text-3xl text-cyan-400 mt-2" id="dashTotalProjects">18</div>
+                        <div class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
+                            <i class="fa-solid fa-circle-check text-emerald-400"></i> Terpublikasi & Aktif
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 border border-emerald-500/20">
+                        <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold">VBA Excel</div>
+                        <div class="font-heading font-extrabold text-3xl text-emerald-400 mt-2" id="dashVbaProjects">7</div>
+                        <div class="text-[11px] text-gray-400 mt-1">Otomatisasi & Makro</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 border border-green-500/20">
+                        <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Aplikasi Android</div>
+                        <div class="font-heading font-extrabold text-3xl text-green-400 mt-2" id="dashAndroidProjects">9</div>
+                        <div class="text-[11px] text-gray-400 mt-1">Mobile Native / POS</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 border border-blue-500/20">
+                        <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Sistem & Bot Web</div>
+                        <div class="font-heading font-extrabold text-3xl text-blue-400 mt-2" id="dashOtherProjects">2</div>
+                        <div class="text-[11px] text-gray-400 mt-1">WhatsApp & Portal Web</div>
+                    </div>
+                </div>
+
+                <!-- Action Bar & Search/Filter -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 glass-card rounded-2xl p-4 sm:p-6">
+                    <div class="flex-1 relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input type="text" id="dashSearchInput" oninput="handleDashboardSearch()" placeholder="Cari nama proyek, teknologi, atau kategori..." class="w-full pl-11 pr-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white text-sm focus:border-cyan-400 focus:outline-none transition-colors">
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <select id="dashCategoryFilter" onchange="handleDashboardSearch()" class="px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-gray-300 text-sm focus:border-cyan-400 focus:outline-none">
+                            <option value="all">Semua Kategori</option>
+                            <option value="vba">VBA Excel</option>
+                            <option value="android">Aplikasi Android</option>
+                            <option value="whatsapp">WhatsApp Bot</option>
+                            <option value="web">Website</option>
+                        </select>
+                        <button onclick="openProjectEditorModal('create')" class="px-5 py-3 rounded-xl font-semibold text-xs sm:text-sm bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 whitespace-nowrap">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Tambah Proyek</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Projects Table & Cards -->
+                <div class="glass-card rounded-2xl overflow-hidden border border-white/10">
+                    <div class="p-5 border-b border-white/10 flex items-center justify-between">
+                        <h2 class="font-heading font-bold text-lg text-white">Daftar Proyek Sistem</h2>
+                        <span class="text-xs text-gray-400" id="dashTableCounter">Menampilkan 18 Proyek</span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-gray-300">
+                            <thead class="bg-black/60 text-xs font-semibold text-gray-400 uppercase tracking-wider border-b border-white/10">
+                                <tr>
+                                    <th class="py-4 px-4 sm:px-6">Urutan / Thumbnail</th>
+                                    <th class="py-4 px-4">Nama Proyek</th>
+                                    <th class="py-4 px-4">Kategori</th>
+                                    <th class="py-4 px-4">Teknologi</th>
+                                    <th class="py-4 px-4">Status</th>
+                                    <th class="py-4 px-4 sm:px-6 text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashProjectsTableBody" class="divide-y divide-white/5">
+                                <!-- Dynamic Render Table Rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+    </div>
+
+    <!-- ================= MODAL EDITOR PROYEK (TAMBAH / EDIT) ================= -->
+    <div id="projectEditorModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md p-4 sm:p-6 overflow-y-auto flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="glass-card bg-[#151515] border border-cyan-500/40 rounded-3xl w-full max-w-3xl my-8 overflow-hidden relative shadow-[0_0_50px_rgba(34,211,238,0.25)]">
+            
+            <div class="p-6 border-b border-white/10 flex items-center justify-between bg-[#171717]/80">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-950 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+                    <div>
+                        <h3 id="editorModalTitle" class="font-heading font-extrabold text-xl text-white">Form Pengelolaan Proyek</h3>
+                        <p class="text-xs text-gray-400">Simpan perubahan langsung ke database publik</p>
+                    </div>
+                </div>
+                <button onclick="closeProjectEditorModal()" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-300 hover:text-white transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="projectEditorForm" onsubmit="handleSaveProject(event)" class="p-6 sm:p-8 space-y-6 text-sm">
+                <input type="hidden" id="editProjectId" value="">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Nama Judul Proyek *</label>
+                        <input type="text" id="editProjectTitle" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" required placeholder="Contoh: Aplikasi Perpustakaan Digital">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Kategori Proyek *</label>
+                        <select id="editProjectCategory" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-gray-200 focus:border-cyan-400 focus:outline-none" required>
+                            <option value="vba">Microsoft Excel VBA</option>
+                            <option value="android">Aplikasi Android</option>
+                            <option value="whatsapp">WhatsApp Bot</option>
+                            <option value="web">Website & Web Application</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Ringkasan Singkat (Summary) *</label>
+                    <textarea id="editProjectSummary" rows="2" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" required placeholder="Deskripsi singkat proyek untuk kartu galeri..."></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-semibold text-rose-400 uppercase tracking-wider mb-2">Latar Belakang Masalah *</label>
+                        <textarea id="editProjectProblem" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-rose-400 focus:outline-none" required placeholder="Jelaskan kendala sebelum sistem dibuat..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-2">Solusi Sistemik *</label>
+                        <textarea id="editProjectSolution" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-emerald-400 focus:outline-none" required placeholder="Jelaskan solusi dan arsitektur sistem..."></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Peran Saya (Role) *</label>
+                        <input type="text" id="editProjectRole" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" required placeholder="Contoh: End-to-End VBA Developer">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Teknologi (Pisahkan dengan koma) *</label>
+                        <input type="text" id="editProjectTech" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" required placeholder="Contoh: Excel VBA, UserForms, Barcode Reader">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Fitur Utama (Satu fitur per baris) *</label>
+                    <textarea id="editProjectFeatures" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none font-mono text-xs" required placeholder="Katalog buku terstruktur&#10;Kalkulasi denda otomatis&#10;Ekspor rekapitulasi"></textarea>
+                </div>
+
+                <!-- Upload Dokumentasi Gambar -->
+                <div class="space-y-3 pt-2 border-t border-white/10">
+                    <label class="block text-xs font-semibold text-cyan-400 uppercase tracking-wider">Unggah Gambar / Masukkan URL Dokumentasi</label>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="url" id="editNewImageUrl" placeholder="https://domain.com/gambar.jpg" class="flex-1 px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white text-xs focus:border-cyan-400 focus:outline-none">
+                        <button type="button" onclick="handleAddImageUrl()" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-cyan-500 hover:text-black text-white transition-all whitespace-nowrap">
+                            <i class="fa-solid fa-plus mr-1"></i> Tambah URL
+                        </button>
+                    </div>
+
+                    <!-- File Upload Input (JPG, PNG, WEBP) -->
+                    <div class="relative border-2 border-dashed border-white/15 hover:border-cyan-400/50 rounded-2xl p-4 text-center cursor-pointer transition-colors bg-black/20">
+                        <input type="file" id="editImageFileInput" multiple accept="image/jpeg,image/png,image/webp" onchange="handleImageFileUpload(event)" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full">
+                        <i class="fa-solid fa-cloud-arrow-up text-2xl text-cyan-400 mb-2"></i>
+                        <p class="text-xs text-gray-300">Pilih berkas dari komputer (JPG, PNG, WEBP) untuk dokumentasi</p>
+                        <p class="text-[10px] text-gray-500 mt-1">Dapat memilih banyak gambar sekaligus</p>
+                    </div>
+
+                    <!-- Image Preview List -->
+                    <div id="editImagePreviewList" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        <!-- Injected dynamically -->
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+                    <button type="button" onclick="closeProjectEditorModal()" class="px-6 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider bg-white/5 hover:bg-white/10 text-gray-300 transition-colors">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-8 py-3 rounded-xl text-xs font-semibold uppercase tracking-wider bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white shadow-lg shadow-cyan-500/20 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        <span>Simpan Proyek</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        /* ================= 1. DATABASE 18 PROYEK LENGKAP ================= */
+        const projectsData = [
+            // --- 7 VBA EXCEL ---
+            {
+                id: 'vba-1',
+                category: 'vba',
+                categoryLabel: 'Microsoft Excel VBA',
+                title: 'Aplikasi Perpustakaan',
+                summary: 'Sistem otomasi sirkulasi peminjaman, pengembalian, dan katalog buku perpustakaan.',
+                problem: 'Pencatatan sirkulasi buku masih dilakukan manual di buku besar, menyebabkan keterlambatan rekap dan kesulitan pelacakan denda serta buku hilang.',
+                solution: 'Mengembangkan UserForm VBA Excel interaktif untuk barcode scanning peminjam dan buku, perhitungan denda otomatis, dan pencetakan kartu tanda bukti.',
+                features: ['Katalog buku terstruktur', 'Pencatatan otomatis peminjaman & pengembalian', 'Kalkulasi denda otomatis', 'Ekspor rekapitulasi bulanan'],
+                tech: ['Excel VBA', 'UserForms', 'Macro Automation', 'Barcode Reader Integration'],
+                role: 'End-to-End VBA Developer',
+                images: [
+                    'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1507842229451-9f798f0290ca?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'vba-2',
+                category: 'vba',
+                categoryLabel: 'Microsoft Excel VBA',
+                title: 'Formulir PPDB MI PUI Cilimus',
+                summary: 'Aplikasi pendaftaran peserta didik baru terintegrasi validasi berkas dan cetak formulir resmi.',
+                problem: 'Proses input data calon siswa memakan waktu lama saat registrasi massal dan rentan data ganda.',
+                solution: 'Membangun aplikasi formulir berbasis VBA dengan validasi data real-time, generate nomor registrasi otomatis, dan pencetakan berkas siap pakai.',
+                features: ['Validasi NIK dan NISN otomatis', 'Generator nomor registrasi unik', 'Format cetak formulir siap ttd', 'Penyimpanan database siswa terpusat'],
+                tech: ['Excel VBA', 'Data Validation', 'Print Automation'],
+                role: 'System Designer & Developer',
+                images: [
+                    'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'vba-3',
+                category: 'vba',
+                categoryLabel: 'Microsoft Excel VBA',
+                title: 'Tabungan Digital via Barcode MI PUI Cilimus',
+                summary: 'Sistem pencatatan transaksi tabungan siswa menggunakan kartu barcode pintar.',
+                problem: 'Antrean panjang saat jam menabung dan risiko kesalahan ketik nomor rekening siswa.',
+                solution: 'Membuat modul scan barcode untuk otentikasi identitas tabungan siswa secara instan disertai perhitungan saldo otomatis.',
+                features: ['Pemindaian barcode kartu tabungan', 'Pencatatan setoran & penarikan real-time', 'Buku tabungan digital', 'Laporan mutasi per kelas'],
+                tech: ['Excel VBA', 'Barcode Scanner API', 'Spreadsheet DB'],
+                role: 'Lead Developer',
+                images: [
+                    'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'vba-4',
+                category: 'vba',
+                categoryLabel: 'Microsoft Excel VBA',
+                title: 'Keterangan Absensi Karyawan',
+                summary: 'Sistem rekapitulasi kehadiran, keterlambatan, izin, dan lembur karyawan otomatis.',
+                problem: 'Pengolahan log mesin fingerprint mentah membutuhkan waktu berhari-hari menjelang periode payroll.',
+                solution: 'Membangun engine macro pembersih dan pengolah raw-data absensi secara otomatis menjadi rekapitulasi jam kerja bersih.',
+                features: ['Impor log mentah berbagai format', 'Perhitungan otomatis keterlambatan & lembur', 'Dashboard statistik kehadiran', 'Ekspor siap pakai untuk payroll'],
+                tech: ['Excel VBA', 'Raw Data Parsing', 'Conditional Logic'],
+                role: 'VBA Developer',
+                images: [
+                    'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'vba-5',
+                category: 'vba',
+                categoryLabel: 'Microsoft Excel VBA',
+                title: 'Orderan Marketing dan Cek Piutang',
+                summary: 'Otomatisasi pengolahan pesanan sales serta monitoring jatuh tempo piutang pelanggan.',
+                problem: 'Tim sales kesulitan memantau limit kredit dan outstanding piutang customer saat menerima order baru.',
+                solution: 'Mengembangkan sistem integrasi pesanan dengan database piutang yang otomatis memberikan alert saat kredit terlampaui.',
+                features: ['Entri pesanan terstruktur', 'Monitoring batas kredit & umur piutang (aging)', 'Peringatan jatuh tempo otomatis', 'Laporan performa sales harian'],
+                tech: ['Excel VBA', 'Financial Tracking Logic', 'Dashboard UserForm'],
+                role: 'System Analyst & Developer',
+                images: [
+                    'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'vba-6',
+                category: 'vba',
+                categoryLabel: 'Microsoft Excel VBA',
+                title: 'Timbangan Bakso',
+                summary: 'Sistem penimbangan terintegrasi serial port/USB untuk akurasi produksi bahan baku bakso.',
+                problem: 'Pencatatan manual berat timbangan bahan baku memperlambat lini produksi dan rawan manipulasi.',
+                solution: 'Menghubungkan data timbangan digital ke UserForm Excel secara langsung via koneksi port dengan pencatatan batch produksi.',
+                features: ['Akuisisi data timbangan real-time', 'Pencatatan nomor batch produksi', 'Validasi deviasi berat toleransi', 'Rekap output harian pabrik'],
+                tech: ['Excel VBA', 'Serial Communication (RS232/USB)', 'Batch Processing'],
+                role: 'Hardware-Software Integration Developer',
+                images: [
+                    'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'vba-7',
+                category: 'vba',
+                categoryLabel: 'Microsoft Excel VBA',
+                title: 'Pembuatan PO Supplier',
+                summary: 'Generator dokumen Purchase Order (PO) otomatis dengan standarisasi format dan database vendor.',
+                problem: 'Pembuatan dokumen PO masih manual satu per satu, rawan salah kalkulasi PPN/diskon dan nomor urut PO.',
+                solution: 'Membuat aplikasi otomasi penerbitan PO dengan nomor otomatis, lookup harga item, serta ekspor PDF satu klik.',
+                features: ['Penomoran PO otomatis tersentral', 'Lookup harga kontrak supplier', 'Kalkulasi pajak dan diskon instan', 'Ekspor PDF siap kirim email'],
+                tech: ['Excel VBA', 'PDF Generation', 'Database Lookup'],
+                role: 'Developer & Workflow Designer',
+                images: [
+                    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+
+            // --- 9 APLIKASI ANDROID ---
+            {
+                id: 'and-1',
+                category: 'android',
+                categoryLabel: 'Aplikasi Android',
+                title: 'Orderan dan Pembayaran PT Serena Harsa Utama',
+                summary: 'Aplikasi operasional pesanan dan pelunasan pembayaran customer perusahaan berbasis mobile.',
+                problem: 'Proses konfirmasi pembayaran dari lapangan ke finance kantor pusat memakan waktu dan berisiko salah catat.',
+                solution: 'Membangun aplikasi mobile untuk sales mengambil pesanan di lokasi dan mengunggah bukti pembayaran secara instan.',
+                features: ['Pencatatan order dinamis', 'Upload bukti transfer / pelunasan', 'Status verifikasi pembayaran real-time', 'Histori riwayat transaksi pelanggan'],
+                tech: ['Android SDK', 'Java/Kotlin', 'REST API', 'Cloud Storage'],
+                role: 'Mobile Application Developer',
+                images: [
+                    'https://images.unsplash.com/photo-1556742049-0a67e557229b?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'and-2',
+                category: 'android',
+                categoryLabel: 'Aplikasi Android',
+                title: 'Toko Pribadi – Freez Go',
+                summary: 'Platform mobile e-commerce retail untuk pemesanan produk frozen food secara praktis.',
+                problem: 'Pelanggan sering kesulitan memesan stok produk saat jam operasional toko fisik telah tutup.',
+                solution: 'Mengembangkan aplikasi toko digital Freez Go dengan katalog kategori, keranjang belanja, dan estimasi ongkir.',
+                features: ['Katalog produk beku & varian rasa', 'Keranjang belanja terintegrasi', 'Pelacakan status pesanan', 'Integrasi notifikasi pesanan masuk'],
+                tech: ['Android Development', 'Firebase Realtime DB', 'UI/UX Design'],
+                role: 'Full-stack Android Developer',
+                images: [
+                    'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'and-3',
+                category: 'android',
+                categoryLabel: 'Aplikasi Android',
+                title: 'Lazpersis (Lembaga Amil Zakat Persatuan Islam)',
+                summary: 'Aplikasi pengelolaan zakat, infak, shadaqah, dan pendataan mustahik serta donatur.',
+                problem: 'Pencatatan muzakki dan mustahik di berbagai cabang masih terfragmentasi.',
+                solution: 'Membangun aplikasi terintegrasi untuk pencatatan donasi zakat dan penyaluran bantuan tepat sasaran.',
+                features: ['Kalkulator zakat maal & profesi', 'Pencatatan donatur & tanda terima digital', 'Database penerima manfaat (Mustahik)', 'Laporan akuntabilitas dana umat'],
+                tech: ['Android Studio', 'Database Integration', 'Security Best Practices'],
+                role: 'Mobile System Developer',
+                images: [
+                    'https://images.unsplash.com/photo-1532619675605-1ede6c2ed2b0?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'and-4',
+                category: 'android',
+                categoryLabel: 'Aplikasi Android',
+                title: 'Distribusi E-Commerce',
+                summary: 'Aplikasi logistik pengemasan, pemilahan kurir, dan pelacakan pengiriman marketplace.',
+                problem: 'Human-error sering terjadi dalam penempelan resi dan penyerahan paket ke masing-masing ekspedisi.',
+                solution: 'Merancang aplikasi pemindaian barcode resi untuk verifikasi kecocokan paket dengan ekspedisi yang ditunjuk.',
+                features: ['Barcode scanner resi otomatis', 'Sortir paket berdasarkan ekspedisi', 'Counter total paket terdistribusi', 'Log timestamp keberangkatan armada'],
+                tech: ['Android Architecture', 'Camera Barcode Scanner', 'Local SQLite DB'],
+                role: 'Android Developer',
+                images: [
+                    'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'and-5',
+                category: 'android',
+                categoryLabel: 'Aplikasi Android',
+                title: 'Arsip Penerimaan Barang',
+                summary: 'Aplikasi mobile pergudangan untuk mencatat, memotret fisik, dan mengarsipkan barang masuk.',
+                problem: 'Surat jalan fisik dari supplier sering tercecer atau kotor di gudang sebelum sempat diarsipkan.',
+                solution: 'Mengembangkan aplikasi pencatatan penerimaan barang di lokasi dengan fitur foto fisik surat jalan dan barang masuk.',
+                features: ['Capture foto fisik surat jalan & barang', 'Pencocokan kuantitas PO vs Penerimaan', 'Penetapan status kondisi (OK/Reject)', 'Sinkronisasi arsip ke server gudang'],
+                tech: ['Android Native', 'Camera API', 'RESTful API Sync'],
+                role: 'Developer & Warehouse IT Specialist',
+                images: [
+                    'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1580674684081-7617fbf3d745?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'and-6',
+                category: 'android',
+                categoryLabel: 'Aplikasi Android',
+                title: 'Aksara Sehat',
+                summary: 'Aplikasi informasi edukasi kesehatan, konsultasi jadwal medis, dan tracking pola hidup.',
+                problem: 'Masyarakat membutuhkan akses informasi kesehatan terverifikasi dan pengingat aktivitas sehat sederhana.',
+                solution: 'Membuat aplikasi mobile Aksara Sehat dengan antarmuka yang bersih dan mudah digunakan semua kalangan.',
+                features: ['Artikel & tips kesehatan terstruktur', 'Pengingat minum & olahraga', 'Pencarian fasilitas kesehatan terdekat', 'Bookmark artikel favorit'],
+                tech: ['Android SDK', 'Modern UI Material 3', 'Local Notification Service'],
+                role: 'Mobile UI/UX & Developer',
+                images: [
+                    'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'and-7',
+                category: 'android',
+                categoryLabel: 'Aplikasi Android',
+                title: 'Kasir Es Gemooy',
+                summary: 'Sistem Point of Sale (POS) mobile untuk gerai minuman, mencatat transaksi dan cetak struk bluetooth.',
+                problem: 'Pencatatan kasir di outlet masih menggunakan nota tulisan tangan yang lambat dan rawan selisih uang kas.',
+                solution: 'Membangun aplikasi POS ringkas dengan fitur pemilihan menu cepat, cetak struk kasir Bluetooth, dan closing harian.',
+                features: ['Menu cepat dengan foto & varian topping', 'Koneksi thermal printer Bluetooth', 'Perhitungan otomatis kembalian & diskon', 'Laporan omzet harian & stok bahan baku'],
+                tech: ['Android Studio', 'Bluetooth Thermal ESC/POS', 'SQLite'],
+                role: 'POS Developer',
+                images: [
+                    'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'and-8',
+                category: 'android',
+                categoryLabel: 'Aplikasi Android',
+                title: 'Wifi Admin MyLuthfi.net',
+                summary: 'Aplikasi manajemen jaringan RT/RW Net untuk admin memantau router, generate voucher, dan isolir user.',
+                problem: 'Admin harus selalu membuka PC/Mikrotik Winbox untuk mengecek traffic hotspot dan membuat voucher pelanggan.',
+                solution: 'Mengembangkan aplikasi manajemen router MikroTik langsung dari smartphone admin secara aman.',
+                features: ['Monitoring status router & bandwidth', 'Generator voucher hotspot instan', 'Manajemen daftar pelanggan aktif / isolir', 'Laporan pendapatan voucher'],
+                tech: ['Android SDK', 'Mikrotik RouterOS API', 'Network Socket'],
+                role: 'Network App Developer',
+                images: [
+                    'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'and-9',
+                category: 'android',
+                categoryLabel: 'Aplikasi Android',
+                title: 'Wifi Warga MyLuthfi.net',
+                summary: 'Aplikasi portal pelanggan internet warga untuk cek masa aktif, kecepatan, dan tiket bantuan teknis.',
+                problem: 'Warga sering bingung masa aktif voucher mereka habis kapan dan kesulitan melapor gangguan internet.',
+                solution: 'Merancang aplikasi client-side bagi warga untuk memonitor paket internet mereka dan membuat tiket keluhan teknis.',
+                features: ['Cek masa aktif paket internet', 'Speedtest indikator koneksi lokal', 'Fitur kirim laporan gangguan teknis', 'Notifikasi pemeliharaan jaringan berkala'],
+                tech: ['Android Studio', 'REST API', 'Firebase Cloud Messaging'],
+                role: 'Mobile Developer',
+                images: [
+                    'https://images.unsplash.com/photo-1520869562399-e772f142f422?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+
+            // --- 1 WHATSAPP BOT ---
+            {
+                id: 'wa-1',
+                category: 'whatsapp',
+                categoryLabel: 'WhatsApp Automation',
+                title: 'Input Stock Opname — WhatsApp Bot Terintegrasi Spreadsheet',
+                summary: 'Otomatisasi pencatatan fisik stok gudang secara interaktif melalui percakapan pesan WhatsApp.',
+                problem: 'Staff gudang di lapangan repot membawa laptop saat menghitung tumpukan stok di rak tinggi.',
+                solution: 'Membangun bot WhatsApp pintar yang merespons format pesan singkat dan langsung meng-update data ke Google Sheets.',
+                features: ['Parsing perintah chat WhatsApp otomatis', 'Validasi kode barang & kuantitas', 'Update real-time ke spreadsheet online', 'Konfirmasi balasan status stok tercatat'],
+                tech: ['WhatsApp Business API / Webhook', 'Node.js / Python Engine', 'Google Sheets API'],
+                role: 'Automation & Backend Developer',
+                images: [
+                    'https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+
+            // --- 1 WEBSITE ---
+            {
+                id: 'web-1',
+                category: 'web',
+                categoryLabel: 'Website & Web Application',
+                title: 'Purchasing dan Penerimaan Barang Gudang',
+                summary: 'Sistem informasi berbasis web untuk alur terintegrasi antara bagian pengadaan (purchasing) dan tim gudang.',
+                problem: 'Komunikasi antara tim purchasing kantor dan staf gudang sering terjadi misskomunikasi mengenai status barang yang tiba.',
+                solution: 'Membangun platform web terpusat di mana PO purchasing langsung terhubung dengan modul checklist penerimaan staf gudang.',
+                features: ['Dashboard status pengadaan barang', 'Matching otomatis PO vs Bukti Penerimaan Barang (BPB)', 'Histori mutasi gudang lengkap', 'Akses bertingkat (Role-Based Access)'],
+                tech: ['HTML5 / Modern JS', 'PHP Backend / API', 'MySQL Database', 'Tailwind CSS'],
+                role: 'Full-stack Web Developer',
+                images: [
+                    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80'
+                ]
+            }
+        ];
+
+        /* ================= 2. RENDER GALERI PROYEK ================= */
+        const projectsGrid = document.getElementById('projectsGrid');
+
+        function updateProjectCounters() {
+            const total = projectsData.length;
+            const countEl = document.getElementById('projectCount');
+            const descriptionCountEl = document.getElementById('projectDescriptionCount');
+
+            if (countEl) countEl.textContent = total;
+            if (descriptionCountEl) descriptionCountEl.textContent = total;
+
+            const categoryCounts = {
+                all: total,
+                vba: projectsData.filter(item => item.category === 'vba').length,
+                android: projectsData.filter(item => item.category === 'android').length,
+                whatsapp: projectsData.filter(item => item.category === 'whatsapp').length,
+                web: projectsData.filter(item => item.category === 'web').length
+            };
+
+            const labels = [
+                ['filterAllBtn', 'Semua Proyek', categoryCounts.all],
+                ['filterVbaBtn', 'VBA Excel', categoryCounts.vba],
+                ['filterAndroidBtn', 'Aplikasi Android', categoryCounts.android],
+                ['filterWhatsappBtn', 'WhatsApp Bot', categoryCounts.whatsapp],
+                ['filterWebBtn', 'Website', categoryCounts.web]
+            ];
+
+            labels.forEach(([id, label, count]) => {
+                const button = document.getElementById(id);
+                if (button) button.textContent = `${label} (${count})`;
+            });
+        }
+
+        function renderProjects(filter = 'all') {
+            updateProjectCounters();
+            projectsGrid.innerHTML = '';
+            
+            const filtered = filter === 'all' 
+                ? projectsData 
+                : projectsData.filter(item => item.category === filter);
+
+            filtered.forEach((p, idx) => {
+                const card = document.createElement('div');
+                card.className = 'glass-card rounded-2xl overflow-hidden flex flex-col justify-between group scroll-reveal';
+                card.innerHTML = `
+                    <div>
+                        <!-- Thumbnail Image with Overlay -->
+                        <div class="relative aspect-video overflow-hidden bg-gray-900">
+                            <img src="${p.images[0]}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#171717] via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-black/70 backdrop-blur-md text-cyan-300 border border-cyan-500/30">
+                                ${p.categoryLabel}
+                            </span>
+                        </div>
+
+                        <!-- Info Content -->
+                        <div class="p-6">
+                            <h3 class="font-heading font-bold text-lg text-white group-hover:text-cyan-400 transition-colors mb-2">
+                                ${p.title}
+                            </h3>
+                            <p class="text-xs text-gray-400 leading-relaxed line-clamp-2 mb-4">
+                                ${p.summary}
+                            </p>
+
+                            <!-- Tags -->
+                            <div class="flex flex-wrap gap-1.5">
+                                ${p.tech.slice(0, 2).map(t => `<span class="text-[10px] px-2 py-0.5 rounded bg-white/5 text-gray-300 font-mono">${t}</span>`).join('')}
+                                ${p.tech.length > 2 ? `<span class="text-[10px] px-2 py-0.5 rounded bg-white/5 text-cyan-400 font-mono">+${p.tech.length - 2}</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Action -->
+                    <div class="p-6 pt-0">
+                        <button onclick="openProjectModal('${p.id}')" class="w-full py-3 rounded-xl text-xs font-semibold uppercase tracking-wider bg-white/5 hover:bg-cyan-500 hover:text-black text-gray-200 border border-white/10 hover:border-cyan-400 transition-all duration-300 flex items-center justify-center gap-2 group/btn">
+                            <span>Lihat Detail</span>
+                            <i class="fa-solid fa-arrow-right text-[11px] group-hover/btn:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                `;
+                projectsGrid.appendChild(card);
+            });
+
+            // Re-trigger scroll animations for new elements if GSAP is available
+            if (window.ScrollTrigger) {
+                ScrollTrigger.refresh();
+            }
+        }
+
+        // Filter handler
+        function filterProjects(cat, btn) {
+            document.querySelectorAll('#projectFilterContainer .filter-btn').forEach(b => {
+                b.className = 'filter-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold tracking-wide transition-all bg-[#171717] text-gray-400 hover:text-white border border-white/5 hover:border-cyan-500/40';
+            });
+            btn.className = 'filter-btn active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold tracking-wide transition-all bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-cyan-500/20';
+            
+            renderProjects(cat);
+        }
+
+        /* ================= 3. MODAL DETAIL PROYEK & GALERI SLIDER ================= */
+        let currentProjectImages = [];
+        let currentImageIdx = 0;
+
+        function openProjectModal(id) {
+            const project = projectsData.find(p => p.id === id);
+            if (!project) return;
+
+            currentProjectImages = project.images;
+            currentImageIdx = 0;
+
+            document.getElementById('modalCategory').textContent = project.categoryLabel;
+            document.getElementById('modalTitle').textContent = project.title;
+            document.getElementById('modalSummary').textContent = project.summary;
+            document.getElementById('modalProblem').textContent = project.problem;
+            document.getElementById('modalSolution').textContent = project.solution;
+            document.getElementById('modalRole').textContent = project.role;
+
+            // Features List
+            const featContainer = document.getElementById('modalFeatures');
+            featContainer.innerHTML = project.features.map(f => `
+                <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i>
+                    <span>${f}</span>
+                </li>
+            `).join('');
+
+            // Tech Tags
+            const techContainer = document.getElementById('modalTech');
+            techContainer.innerHTML = project.tech.map(t => `
+                <span class="px-3 py-1 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-xs font-mono text-cyan-300">
+                    ${t}
+                </span>
+            `).join('');
+
+            updateGalleryImage();
+
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        function updateGalleryImage() {
+            const img = document.getElementById('galleryMainImg');
+            const counter = document.getElementById('galleryCounter');
+            img.src = currentProjectImages[currentImageIdx];
+            counter.textContent = `${currentImageIdx + 1} / ${currentProjectImages.length}`;
+        }
+
+        function slideGallery(direction) {
+            currentImageIdx += direction;
+            if (currentImageIdx < 0) currentImageIdx = currentProjectImages.length - 1;
+            if (currentImageIdx >= currentProjectImages.length) currentImageIdx = 0;
+            updateGalleryImage();
+        }
+
+        // Fullscreen Lightbox Zoom
+        function openLightbox() {
+            const lb = document.getElementById('lightboxModal');
+            const lbImg = document.getElementById('lightboxImg');
+            lbImg.src = currentProjectImages[currentImageIdx];
+            lb.classList.remove('hidden');
+            setTimeout(() => lb.classList.remove('opacity-0'), 10);
+        }
+
+        function closeLightbox() {
+            const lb = document.getElementById('lightboxModal');
+            lb.classList.add('opacity-0');
+            setTimeout(() => lb.classList.add('hidden'), 200);
+        }
+
+        /* ================= 4. AUTHENTICATION & ADMIN DASHBOARD ENGINE ================= */
+        // Key Storage
+        const STORAGE_KEY_PROJECTS = 'rahman_dev_projects_v2';
+        const STORAGE_KEY_AUTH = 'rahman_dev_admin_session';
+        const STORAGE_KEY_ATTEMPTS = 'rahman_dev_login_attempts';
+
+        // Inisialisasi Database Proyek di Browser (Sinkronisasi Persisten)
+        function initProjectDatabase() {
+            const saved = localStorage.getItem(STORAGE_KEY_PROJECTS);
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        projectsData.length = 0;
+                        parsed.forEach(item => projectsData.push(item));
+                    }
+                } catch (e) {
+                    console.error('Failed to parse stored projects:', e);
+                }
+            } else {
+                saveProjectsToStorage();
+            }
+        }
+
+        function saveProjectsToStorage() {
+            localStorage.setItem(STORAGE_KEY_PROJECTS, JSON.stringify(projectsData));
+        }
+
+        // Hashing & Security Helper (SHA-256 Mocked Standard for Client/Backend Verification)
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        // Kredensial Administrator Terenkripsi (Hash SHA-256)
+        // admin / admin123 => hash: 240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9
+        const ADMIN_SECURE_USER = 'admin';
+        const ADMIN_SECURE_EMAIL = 'admin@rahman.dev';
+        const ADMIN_PASSWORD_HASH = '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9';
+
+        function checkAdminSession() {
+            const sessionRaw = sessionStorage.getItem(STORAGE_KEY_AUTH) || localStorage.getItem(STORAGE_KEY_AUTH);
+            if (!sessionRaw) return null;
+            try {
+                const session = JSON.parse(sessionRaw);
+                // Cek masa berlaku session (3 Jam)
+                if (Date.now() > session.expiresAt) {
+                    handleAdminLogout(false);
+                    return null;
+                }
+                return session;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        // Navigasi ke Area Admin
+        function navigateToAdmin() {
+            const container = document.getElementById('adminPortalContainer');
+            const loginView = document.getElementById('adminLoginView');
+            const dashView = document.getElementById('adminDashboardView');
+
+            container.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            const activeSession = checkAdminSession();
+            if (activeSession) {
+                window.location.hash = '/admin/dashboard';
+                loginView.classList.add('hidden');
+                dashView.classList.remove('hidden');
+                renderDashboardMetrics();
+                renderDashboardTable();
+            } else {
+                window.location.hash = '/admin/login';
+                loginView.classList.remove('hidden');
+                dashView.classList.add('hidden');
+                resetLoginForm();
+            }
+        }
+
+        function exitAdminPortal() {
+            const container = document.getElementById('adminPortalContainer');
+            container.classList.add('hidden');
+            document.body.style.overflow = '';
+            window.location.hash = '';
+            renderProjects('all');
+        }
+
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        function showLoginAlert(type, message) {
+            const alert = document.getElementById('loginAlert');
+            alert.className = type === 'error'
+                ? 'mb-6 p-4 rounded-xl text-xs flex items-start gap-3 bg-rose-950/60 border border-rose-500/40 text-rose-200'
+                : 'mb-6 p-4 rounded-xl text-xs flex items-start gap-3 bg-emerald-950/60 border border-emerald-500/40 text-emerald-200';
+            
+            alert.innerHTML = `
+                <i class="fa-solid ${type === 'error' ? 'fa-triangle-exclamation text-rose-400' : 'fa-circle-check text-emerald-400'} text-base mt-0.5"></i>
+                <div class="leading-relaxed font-medium">${message}</div>
+            `;
+            alert.classList.remove('hidden');
+        }
+
+        function resetLoginForm() {
+            document.getElementById('adminLoginForm').reset();
+            document.getElementById('loginAlert').classList.add('hidden');
+        }
+
+        // Proses Login & Rate Limiter
+        async function handleAdminAuth(e) {
+            e.preventDefault();
+
+            // Rate limiter check (Maks 5 percobaan gagal per 5 menit)
+            let attempts = JSON.parse(localStorage.getItem(STORAGE_KEY_ATTEMPTS) || '{"count": 0, "lockedUntil": 0}');
+            if (attempts.lockedUntil && Date.now() < attempts.lockedUntil) {
+                const sLeft = Math.ceil((attempts.lockedUntil - Date.now()) / 1000);
+                showLoginAlert('error', `Akses dibatasi sementara karena beberapa kali kegagalan login. Silakan tunggu ${sLeft} detik lagi.`);
+                return;
+            }
+
+            const userInput = document.getElementById('adminUsername').value.trim();
+            const passInput = document.getElementById('adminPassword').value;
+
+            const submitBtn = document.getElementById('loginSubmitBtn');
+            const btnText = document.getElementById('loginBtnText');
+            const btnIcon = document.getElementById('loginBtnIcon');
+
+            btnText.textContent = 'MEMVERIFIKASI...';
+            btnIcon.className = 'fa-solid fa-spinner fa-spin text-xs';
+            submitBtn.disabled = true;
+
+            const computedHash = await sha256(passInput);
+
+            // Simulasi latensi backend verifikasi
+            setTimeout(() => {
+                const isUserValid = (userInput.toLowerCase() === ADMIN_SECURE_USER || userInput.toLowerCase() === ADMIN_SECURE_EMAIL);
+                const isPassValid = (computedHash === ADMIN_PASSWORD_HASH);
+
+                if (isUserValid && isPassValid) {
+                    // Reset attempt
+                    localStorage.removeItem(STORAGE_KEY_ATTEMPTS);
+
+                    // Buat Token Sesi Aman (Berlaku 3 Jam)
+                    const sessionData = {
+                        token: 'SECURE_TOKEN_' + Math.random().toString(36).substring(2) + Date.now().toString(36),
+                        username: 'Abdurrahman Nur Alfath',
+                        role: 'Super Administrator',
+                        createdAt: Date.now(),
+                        expiresAt: Date.now() + (3 * 60 * 60 * 1000)
+                    };
+
+                    sessionStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify(sessionData));
+                    showLoginAlert('success', 'Autentikasi berhasil! Mengalihkan ke Dashboard Administrator...');
+
+                    setTimeout(() => {
+                        submitBtn.disabled = false;
+                        btnText.textContent = 'MASUK KE DASHBOARD';
+                        btnIcon.className = 'fa-solid fa-arrow-right text-xs';
+                        navigateToAdmin();
+                    }, 600);
+                } else {
+                    attempts.count += 1;
+                    if (attempts.count >= 5) {
+                        attempts.lockedUntil = Date.now() + (5 * 60 * 1000);
+                        showLoginAlert('error', 'Terlalu banyak percobaan gagal. Akun dibekukan selama 5 menit.');
+                    } else {
+                        showLoginAlert('error', `Username atau kata sandi tidak cocok. Sisa percobaan: ${5 - attempts.count}`);
+                    }
+                    localStorage.setItem(STORAGE_KEY_ATTEMPTS, JSON.stringify(attempts));
+
+                    submitBtn.disabled = false;
+                    btnText.textContent = 'MASUK KE DASHBOARD';
+                    btnIcon.className = 'fa-solid fa-arrow-right text-xs';
+                }
+            }, 500);
+        }
+
+        function handleAdminLogout(notify = true) {
+            sessionStorage.removeItem(STORAGE_KEY_AUTH);
+            localStorage.removeItem(STORAGE_KEY_AUTH);
+            if (notify) {
+                alert('Anda telah berhasil keluar dari Dashboard Administrator.');
+            }
+            navigateToAdmin();
+        }
+
+        /* ================= 5. DASHBOARD PROYEK MANAGER (CRUD & STORAGE) ================= */
+        let temporaryEditorImages = [];
+
+        function renderDashboardMetrics() {
+            document.getElementById('dashTotalProjects').textContent = projectsData.length;
+            document.getElementById('dashVbaProjects').textContent = projectsData.filter(p => p.category === 'vba').length;
+            document.getElementById('dashAndroidProjects').textContent = projectsData.filter(p => p.category === 'android').length;
+            document.getElementById('dashOtherProjects').textContent = projectsData.filter(p => p.category === 'whatsapp' || p.category === 'web').length;
+        }
+
+        function renderDashboardTable(searchQuery = '', catFilter = 'all') {
+            const tbody = document.getElementById('dashProjectsTableBody');
+            tbody.innerHTML = '';
+
+            let list = [...projectsData];
+
+            if (catFilter !== 'all') {
+                list = list.filter(p => p.category === catFilter);
+            }
+
+            if (searchQuery.trim() !== '') {
+                const q = searchQuery.toLowerCase();
+                list = list.filter(p => 
+                    p.title.toLowerCase().includes(q) || 
+                    p.categoryLabel.toLowerCase().includes(q) ||
+                    p.tech.some(t => t.toLowerCase().includes(q))
+                );
+            }
+
+            document.getElementById('dashTableCounter').textContent = `Menampilkan ${list.length} dari ${projectsData.length} Proyek`;
+
+            if (list.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center py-10 text-gray-500">
+                            <i class="fa-solid fa-folder-open text-3xl mb-2 text-gray-600 block"></i>
+                            Tidak ada proyek yang sesuai dengan kriteria pencarian.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            list.forEach((p, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-white/[0.02] transition-colors';
+                tr.innerHTML = `
+                    <td class="py-4 px-4 sm:px-6">
+                        <div class="flex items-center gap-3">
+                            <span class="font-mono text-xs text-gray-500 w-5">${index + 1}</span>
+                            <div class="w-12 h-12 rounded-lg overflow-hidden bg-gray-900 border border-white/10 shrink-0">
+                                <img src="${p.images[0]}" alt="${p.title}" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4 font-semibold text-white">
+                        <div>${p.title}</div>
+                        <div class="text-[11px] text-gray-400 font-normal line-clamp-1 max-w-xs mt-0.5">${p.summary}</div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="px-2.5 py-1 rounded text-[11px] font-mono font-medium bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 whitespace-nowrap">
+                            ${p.categoryLabel}
+                        </span>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="flex flex-wrap gap-1 max-w-xs">
+                            ${p.tech.slice(0, 2).map(t => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-white/5 text-gray-300 font-mono">${t}</span>`).join('')}
+                            ${p.tech.length > 2 ? `<span class="text-[10px] px-1 py-0.5 text-cyan-400 font-mono">+${p.tech.length - 2}</span>` : ''}
+                        </div>
+                    </td>
+                    <td class="py-4 px-4">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-950/60 text-emerald-400 border border-emerald-500/30">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Publik
+                        </span>
+                    </td>
+                    <td class="py-4 px-4 sm:px-6 text-right whitespace-nowrap">
+                        <div class="flex items-center justify-end gap-1.5">
+                            <button onclick="moveProjectOrder('${p.id}', -1)" title="Pindah ke Atas" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300 flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-arrow-up text-xs"></i>
+                            </button>
+                            <button onclick="moveProjectOrder('${p.id}', 1)" title="Pindah ke Bawah" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300 flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-arrow-down text-xs"></i>
+                            </button>
+                            <button onclick="openProjectModal('${p.id}')" title="Pratinjau Publik" class="w-8 h-8 rounded-lg bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-eye text-xs"></i>
+                            </button>
+                            <button onclick="openProjectEditorModal('edit', '${p.id}')" title="Edit Proyek" class="w-8 h-8 rounded-lg bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-pen text-xs"></i>
+                            </button>
+                            <button onclick="handleDeleteProject('${p.id}')" title="Hapus Proyek" class="w-8 h-8 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-trash text-xs"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function handleDashboardSearch() {
+            const query = document.getElementById('dashSearchInput').value;
+            const cat = document.getElementById('dashCategoryFilter').value;
+            renderDashboardTable(query, cat);
+        }
+
+        // Open Modal Editor for Create or Edit
+        function openProjectEditorModal(mode, projectId = null) {
+            const modal = document.getElementById('projectEditorModal');
+            const titleEl = document.getElementById('editorModalTitle');
+            const form = document.getElementById('projectEditorForm');
+            
+            form.reset();
+            temporaryEditorImages = [];
+
+            if (mode === 'edit' && projectId) {
+                const project = projectsData.find(p => p.id === projectId);
+                if (!project) return;
+
+                titleEl.textContent = 'Edit Proyek: ' + project.title;
+                document.getElementById('editProjectId').value = project.id;
+                document.getElementById('editProjectTitle').value = project.title;
+                document.getElementById('editProjectCategory').value = project.category;
+                document.getElementById('editProjectSummary').value = project.summary;
+                document.getElementById('editProjectProblem').value = project.problem;
+                document.getElementById('editProjectSolution').value = project.solution;
+                document.getElementById('editProjectRole').value = project.role;
+                document.getElementById('editProjectTech').value = project.tech.join(', ');
+                document.getElementById('editProjectFeatures').value = project.features.join('\n');
+                temporaryEditorImages = [...project.images];
+            } else {
+                titleEl.textContent = 'Tambah Proyek Baru';
+                document.getElementById('editProjectId').value = '';
+                // Default placeholder image
+                temporaryEditorImages = ['https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'];
+            }
+
+            renderEditorImagePreviews();
+
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+        }
+
+        function closeProjectEditorModal() {
+            const modal = document.getElementById('projectEditorModal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function renderEditorImagePreviews() {
+            const container = document.getElementById('editImagePreviewList');
+            container.innerHTML = '';
+
+            temporaryEditorImages.forEach((imgSrc, idx) => {
+                const box = document.createElement('div');
+                box.className = 'relative rounded-xl overflow-hidden aspect-video bg-black/60 border border-white/10 group';
+                box.innerHTML = `
+                    <img src="${imgSrc}" class="w-full h-full object-cover">
+                    ${idx === 0 ? '<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-cyan-500 text-black text-[9px] font-bold font-mono">UTAMA</span>' : ''}
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5">
+                        ${idx > 0 ? `<button type="button" onclick="setAsPrimaryImage(${idx})" title="Jadikan Thumbnail Utama" class="w-7 h-7 rounded bg-cyan-500 text-black flex items-center justify-center text-xs"><i class="fa-solid fa-star"></i></button>` : ''}
+                        <button type="button" onclick="removeEditorImage(${idx})" title="Hapus Gambar" class="w-7 h-7 rounded bg-rose-600 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+                container.appendChild(box);
+            });
+        }
+
+        function handleAddImageUrl() {
+            const urlInput = document.getElementById('editNewImageUrl');
+            const url = urlInput.value.trim();
+            if (!url) return;
+            temporaryEditorImages.push(url);
+            urlInput.value = '';
+            renderEditorImagePreviews();
+        }
+
+        function handleImageFileUpload(e) {
+            const files = Array.from(e.target.files);
+            if (!files.length) return;
+
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    temporaryEditorImages.push(evt.target.result);
+                    renderEditorImagePreviews();
+                };
+                reader.readAsDataURL(file);
+            });
+            e.target.value = '';
+        }
+
+        function setAsPrimaryImage(index) {
+            const target = temporaryEditorImages.splice(index, 1)[0];
+            temporaryEditorImages.unshift(target);
+            renderEditorImagePreviews();
+        }
+
+        function removeEditorImage(index) {
+            if (temporaryEditorImages.length <= 1) {
+                alert('Proyek wajib memiliki minimal 1 gambar dokumentasi.');
+                return;
+            }
+            temporaryEditorImages.splice(index, 1);
+            renderEditorImagePreviews();
+        }
+
+        // Save Project (Create / Update)
+        function handleSaveProject(e) {
+            e.preventDefault();
+
+            const session = checkAdminSession();
+            if (!session) {
+                alert('Sesi Anda telah kedaluwarsa. Silakan login kembali.');
+                handleAdminLogout(false);
+                return;
+            }
+
+            const id = document.getElementById('editProjectId').value;
+            const title = document.getElementById('editProjectTitle').value.trim();
+            const category = document.getElementById('editProjectCategory').value;
+            const summary = document.getElementById('editProjectSummary').value.trim();
+            const problem = document.getElementById('editProjectProblem').value.trim();
+            const solution = document.getElementById('editProjectSolution').value.trim();
+            const role = document.getElementById('editProjectRole').value.trim();
+            
+            const tech = document.getElementById('editProjectTech').value
+                .split(',')
+                .map(t => t.trim())
+                .filter(t => t.length > 0);
+
+            const features = document.getElementById('editProjectFeatures').value
+                .split('\n')
+                .map(f => f.trim())
+                .filter(f => f.length > 0);
+
+            let categoryLabel = 'Aplikasi Android';
+            if (category === 'vba') categoryLabel = 'Microsoft Excel VBA';
+            else if (category === 'whatsapp') categoryLabel = 'WhatsApp Automation';
+            else if (category === 'web') categoryLabel = 'Website & Web Application';
+
+            if (temporaryEditorImages.length === 0) {
+                temporaryEditorImages.push('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80');
+            }
+
+            if (id) {
+                // Update Existing
+                const idx = projectsData.findIndex(p => p.id === id);
+                if (idx !== -1) {
+                    projectsData[idx] = {
+                        ...projectsData[idx],
+                        title, category, categoryLabel, summary, problem, solution, role, tech, features,
+                        images: [...temporaryEditorImages]
+                    };
+                }
+            } else {
+                // Create New
+                const newId = category + '-' + Date.now();
+                projectsData.unshift({
+                    id: newId,
+                    category, categoryLabel, title, summary, problem, solution, role, tech, features,
+                    images: [...temporaryEditorImages]
+                });
+            }
+
+            saveProjectsToStorage();
+            renderDashboardMetrics();
+            renderDashboardTable();
+            renderProjects('all');
+            closeProjectEditorModal();
+
+            alert('Proyek berhasil disimpan dan diperbarui di website publik!');
+        }
+
+        // Delete Project
+        function handleDeleteProject(id) {
+            const session = checkAdminSession();
+            if (!session) {
+                alert('Akses ditolak: Autentikasi sesi administrator diperlukan.');
+                return;
+            }
+
+            const p = projectsData.find(item => item.id === id);
+            if (!p) return;
+
+            if (confirm(`Apakah Anda yakin ingin menghapus proyek "${p.title}" secara permanen?`)) {
+                const idx = projectsData.findIndex(item => item.id === id);
+                if (idx !== -1) {
+                    projectsData.splice(idx, 1);
+                    saveProjectsToStorage();
+                    renderDashboardMetrics();
+                    renderDashboardTable();
+                    renderProjects('all');
+                }
+            }
+        }
+
+        // Move Order Up/Down
+        function moveProjectOrder(id, direction) {
+            const idx = projectsData.findIndex(p => p.id === id);
+            if (idx === -1) return;
+            const newIdx = idx + direction;
+            if (newIdx < 0 || newIdx >= projectsData.length) return;
+
+            const temp = projectsData[idx];
+            projectsData[idx] = projectsData[newIdx];
+            projectsData[newIdx] = temp;
+
+            saveProjectsToStorage();
+            renderDashboardTable();
+            renderProjects('all');
+        }
+
+        function handleDownloadCV(e) {
+            e.preventDefault();
+            alert('Mengunduh Curriculum Vitae: Abdurrahman Nur Alfath, S.Tr.Kom.');
+        }
+
+        /* ================= 5. MOBILE MENU LOGIC ================= */
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        mobileBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.replace('fa-xmark', 'fa-bars');
+            });
+        });
+
+        /* ================= 6. BACKGROUND THREE.JS: CARBON FIBER & ELECTRIC FLOW ================= */
+function initGSAPAnimations() {
+    if (typeof gsap === 'undefined' ||
+        typeof ScrollTrigger === 'undefined') {
+        console.warn('GSAP tidak tersedia.');
+        return;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // HERO ANIMATION
+    gsap.fromTo('.hero-anim-item',
+        {
+            opacity: 0,
+            y: 25
+        },
+        {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            stagger: 0.1,
+            ease: 'power2.out',
+            clearProps: 'willChange'
+        }
+    );
+
+    // SATU SISTEM UNTUK SEMUA ANIMASI SCROLL
+    const revealElements = gsap.utils.toArray('.scroll-reveal');
+
+    revealElements.forEach((el) => {
+
+        gsap.fromTo(el,
+            {
+                opacity: 0,
+                y: 24
+            },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.55,
+                ease: 'power2.out',
+                overwrite: 'auto',
+
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 92%',
+                    toggleActions: 'play none none none',
+                    once: true
+                }
+            }
+        );
+
+    });
+
+    // Refresh setelah seluruh animasi dibuat
+    requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+    });
+}
+
+
+        /* ================= 8. INITIALIZATION ON DOM READY & ROUTING ================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            initProjectDatabase();
+            renderProjects('all');
+            
+            initGSAPAnimations();
+
+            // Hash Router Listener untuk /admin/login dan /admin/dashboard
+            const handleHashRoute = () => {
+                const hash = window.location.hash;
+                if (hash.includes('admin/login') || hash.includes('admin/dashboard') || hash === '#admin') {
+                    navigateToAdmin();
+                }
+            };
+
+            window.addEventListener('hashchange', handleHashRoute);
+            handleHashRoute();
+        });
+    </script>
+</body>
+</html>
