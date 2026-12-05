@@ -250,7 +250,7 @@
                     <!-- Quick Metrics Micro-Bar -->
                     <div class="hero-anim-item mt-16 pt-8 border-t border-white/10 w-full grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
                         <div class="p-3">
-                            <div id="projectCount" class="font-heading font-extrabold text-2xl sm:text-3xl text-cyan-400">18</div>
+                            <div id="projectCount" class="font-heading font-extrabold text-2xl sm:text-3xl text-cyan-400">0</div>
                             <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Proyek Selesai</div>
                         </div>
                         <div class="p-3">
@@ -939,13 +939,6 @@
                     </button>
                 </form>
 
-                <!-- Info Kredensial Default Terenkripsi -->
-                <div class="mt-8 pt-6 border-t border-white/10 text-center">
-                    <p class="text-[11px] text-gray-400">
-                        Kredensial Pengujian Administrator: <br>
-                        <span class="text-cyan-400 font-mono font-medium">Username: admin</span> &bull; <span class="text-cyan-400 font-mono font-medium">Password: admin123</span>
-                    </p>
-                </div>
             </div>
         </div>
 
@@ -988,24 +981,24 @@
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
                     <div class="glass-card rounded-2xl p-5 border border-cyan-500/20">
                         <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Total Proyek</div>
-                        <div class="font-heading font-extrabold text-3xl text-cyan-400 mt-2" id="dashTotalProjects">18</div>
+                        <div class="font-heading font-extrabold text-3xl text-cyan-400 mt-2" id="dashTotalProjects">0</div>
                         <div class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
                             <i class="fa-solid fa-circle-check text-emerald-400"></i> Terpublikasi & Aktif
                         </div>
                     </div>
                     <div class="glass-card rounded-2xl p-5 border border-emerald-500/20">
                         <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold">VBA Excel</div>
-                        <div class="font-heading font-extrabold text-3xl text-emerald-400 mt-2" id="dashVbaProjects">7</div>
+                        <div class="font-heading font-extrabold text-3xl text-emerald-400 mt-2" id="dashVbaProjects">0</div>
                         <div class="text-[11px] text-gray-400 mt-1">Otomatisasi & Makro</div>
                     </div>
                     <div class="glass-card rounded-2xl p-5 border border-green-500/20">
                         <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Aplikasi Android</div>
-                        <div class="font-heading font-extrabold text-3xl text-green-400 mt-2" id="dashAndroidProjects">9</div>
+                        <div class="font-heading font-extrabold text-3xl text-green-400 mt-2" id="dashAndroidProjects">0</div>
                         <div class="text-[11px] text-gray-400 mt-1">Mobile Native / POS</div>
                     </div>
                     <div class="glass-card rounded-2xl p-5 border border-blue-500/20">
                         <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Sistem & Bot Web</div>
-                        <div class="font-heading font-extrabold text-3xl text-blue-400 mt-2" id="dashOtherProjects">2</div>
+                        <div class="font-heading font-extrabold text-3xl text-blue-400 mt-2" id="dashOtherProjects">0</div>
                         <div class="text-[11px] text-gray-400 mt-1">WhatsApp & Portal Web</div>
                     </div>
                 </div>
@@ -1674,18 +1667,22 @@
             try {
                 const { data, error } = await supabaseClient.from('projects').select('*').order('display_order', { ascending: true }).order('created_at', { ascending: true });
                 if (error) throw error;
-                if (data && data.length) {
-                    projectsData.splice(0, projectsData.length, ...data.map(row => ({
-                        id: row.id, title: row.title, category: row.category,
-                        categoryLabel: row.category_label || categoryLabelFrom(row.category),
-                        summary: row.summary || row.description || '', problem: row.problem || '',
-                        solution: row.solution || row.detail || '', role: row.role || '',
-                        tech: row.technologies || [], features: row.features || [], images: row.images || (row.image_url ? [row.image_url] : [])
-                    })));
-                } else {
-                    // Impor otomatis 18 data awal satu kali, hanya saat administrator pertama kali membuka dashboard.
-                    console.info('Database proyek masih kosong. Data awal akan diimpor setelah admin login.');
-                }
+                // Selalu samakan data di browser dengan database online.
+                // Jika tabel kosong, projectsData juga harus menjadi kosong (bukan menampilkan 18 data contoh).
+                const rows = (data || []).map(row => ({
+                    id: row.id,
+                    title: row.title,
+                    category: row.category,
+                    categoryLabel: row.category_label || categoryLabelFrom(row.category),
+                    summary: row.summary || row.description || '',
+                    problem: row.problem || '',
+                    solution: row.solution || row.detail || '',
+                    role: row.role || '',
+                    tech: Array.isArray(row.technologies) ? row.technologies : [],
+                    features: Array.isArray(row.features) ? row.features : [],
+                    images: Array.isArray(row.images) ? row.images : (row.image_url ? [row.image_url] : [])
+                }));
+                projectsData.splice(0, projectsData.length, ...rows);
             } catch (error) {
                 console.error('Gagal memuat proyek Supabase:', error);
                 showPublicDatabaseNotice('Data proyek belum dapat dimuat. Periksa koneksi Supabase dan kebijakan akses.');
@@ -1717,22 +1714,6 @@
             return urls;
         }
 
-        async function seedInitialProjectsIfEmpty() {
-            const { data, error } = await supabaseClient.from('projects').select('id').limit(1);
-            if (error) throw error;
-            if (data && data.length) return;
-            const seedRows = projectsData.map((p, i) => ({
-                id: crypto.randomUUID(), title: p.title, category: p.category,
-                category_label: p.categoryLabel || categoryLabelFrom(p.category),
-                description: p.summary || '', summary: p.summary || '', problem: p.problem || '',
-                solution: p.solution || '', detail: p.solution || '', role: p.role || '',
-                technologies: p.tech || [], features: p.features || [], images: p.images || [],
-                image_url: (p.images || [])[0] || null, display_order: i
-            }));
-            const { error: insertError } = await supabaseClient.from('projects').insert(seedRows);
-            if (insertError) throw insertError;
-            await initProjectDatabase();
-        }
 
         async function navigateToAdmin() {
             const container = document.getElementById('adminPortalContainer');
@@ -1746,7 +1727,6 @@
                 window.location.hash = '/admin/dashboard';
                 loginView.classList.add('hidden'); dashView.classList.remove('hidden');
                 try {
-                    await seedInitialProjectsIfEmpty();
                     await initProjectDatabase();
                     renderDashboardMetrics(); renderDashboardTable(); renderProjects('all');
                 } catch (error) {
