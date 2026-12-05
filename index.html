@@ -49,24 +49,29 @@
             outline-color: #22D3EE;
         }
 
-        /* Mobile fix: keep the project editor's top reachable and allow scrolling in both directions. */
+        /* Project editor: header stays visible in a normal desktop window (no F11 needed). */
         #projectEditorModal {
+            display: flex;
+            align-items: flex-start !important;
+            justify-content: center;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 16px 24px 24px;
             -webkit-overflow-scrolling: touch;
             overscroll-behavior-y: contain;
             touch-action: pan-y;
         }
+        #projectEditorModal > .glass-card {
+            flex: 0 0 auto;
+            width: 100%;
+            max-height: none;
+            margin: 0 auto !important;
+            min-height: max-content;
+            align-self: flex-start;
+        }
         @media (max-width: 639px) {
             #projectEditorModal {
-                align-items: flex-start !important;
-                justify-content: center;
-                padding-top: max(1rem, env(safe-area-inset-top));
-                padding-bottom: max(1rem, env(safe-area-inset-bottom));
-            }
-            #projectEditorModal > .glass-card {
-                flex: 0 0 auto;
-                margin-top: 0;
-                margin-bottom: 0;
-                min-height: max-content;
+                padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
             }
         }
         body {
@@ -1943,6 +1948,8 @@
             renderEditorImagePreviews();
 
             modal.classList.remove('hidden');
+            modal.scrollTop = 0;
+            requestAnimationFrame(() => { modal.scrollTop = 0; });
             setTimeout(() => modal.classList.remove('opacity-0'), 10);
         }
 
