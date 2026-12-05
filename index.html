@@ -49,31 +49,29 @@
             outline-color: #22D3EE;
         }
 
-        /* Project editor: top of the complete form must remain reachable on desktop and mobile. */
+        /* Project editor: header stays visible in a normal desktop window (no F11 needed). */
         #projectEditorModal {
             display: flex;
             align-items: flex-start !important;
             justify-content: center;
             overflow-y: auto;
             overflow-x: hidden;
-            padding-top: max(1.5rem, env(safe-area-inset-top));
-            padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+            padding: 16px 24px 24px;
             -webkit-overflow-scrolling: touch;
             overscroll-behavior-y: contain;
             touch-action: pan-y;
         }
         #projectEditorModal > .glass-card {
             flex: 0 0 auto;
-            margin-top: 0;
-            margin-bottom: 0;
+            width: 100%;
+            max-height: none;
+            margin: 0 auto !important;
             min-height: max-content;
+            align-self: flex-start;
         }
         @media (max-width: 639px) {
             #projectEditorModal {
-                padding-left: 0.75rem;
-                padding-right: 0.75rem;
-                padding-top: max(0.75rem, env(safe-area-inset-top));
-                padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+                padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
             }
         }
         body {
