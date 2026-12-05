@@ -1066,7 +1066,7 @@
                     </div>
                     <div>
                         <h3 id="editorModalTitle" class="font-heading font-extrabold text-xl text-white">Form Pengelolaan Proyek</h3>
-                        <p class="text-xs text-gray-400">Simpan perubahan langsung ke database publik</p>
+                        <p class="text-xs text-gray-400">Cukup isi nama proyek; detail lainnya bisa dilengkapi nanti</p>
                     </div>
                 </div>
                 <button onclick="closeProjectEditorModal()" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-300 hover:text-white transition-colors">
@@ -1084,8 +1084,8 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Kategori Proyek *</label>
-                        <select id="editProjectCategory" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-gray-200 focus:border-cyan-400 focus:outline-none" required>
+                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Kategori Proyek (Opsional)</label>
+                        <select id="editProjectCategory" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-gray-200 focus:border-cyan-400 focus:outline-none">
                             <option value="vba">Microsoft Excel VBA</option>
                             <option value="android">Aplikasi Android</option>
                             <option value="whatsapp">WhatsApp Bot</option>
@@ -1095,37 +1095,37 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Ringkasan Singkat (Summary) *</label>
-                    <textarea id="editProjectSummary" rows="2" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" required placeholder="Deskripsi singkat proyek untuk kartu galeri..."></textarea>
+                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Ringkasan Singkat (Summary) (Opsional)</label>
+                    <textarea id="editProjectSummary" rows="2" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" placeholder="Deskripsi singkat proyek untuk kartu galeri..."></textarea>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label class="block text-xs font-semibold text-rose-400 uppercase tracking-wider mb-2">Latar Belakang Masalah *</label>
-                        <textarea id="editProjectProblem" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-rose-400 focus:outline-none" required placeholder="Jelaskan kendala sebelum sistem dibuat..."></textarea>
+                        <label class="block text-xs font-semibold text-rose-400 uppercase tracking-wider mb-2">Latar Belakang Masalah (Opsional)</label>
+                        <textarea id="editProjectProblem" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-rose-400 focus:outline-none" placeholder="Jelaskan kendala sebelum sistem dibuat..."></textarea>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-2">Solusi Sistemik *</label>
-                        <textarea id="editProjectSolution" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-emerald-400 focus:outline-none" required placeholder="Jelaskan solusi dan arsitektur sistem..."></textarea>
+                        <label class="block text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-2">Solusi Sistemik (Opsional)</label>
+                        <textarea id="editProjectSolution" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-emerald-400 focus:outline-none" placeholder="Jelaskan solusi dan arsitektur sistem..."></textarea>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Peran Saya (Role) *</label>
-                        <input type="text" id="editProjectRole" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" required placeholder="Contoh: End-to-End VBA Developer">
+                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Peran Saya (Role) (Opsional)</label>
+                        <input type="text" id="editProjectRole" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" placeholder="Contoh: End-to-End VBA Developer">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Teknologi (Pisahkan dengan koma) *</label>
-                        <input type="text" id="editProjectTech" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" required placeholder="Contoh: Excel VBA, UserForms, Barcode Reader">
+                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Teknologi (Pisahkan dengan koma) (Opsional)</label>
+                        <input type="text" id="editProjectTech" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" placeholder="Contoh: Excel VBA, UserForms, Barcode Reader">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Fitur Utama (Satu fitur per baris) *</label>
-                    <textarea id="editProjectFeatures" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none font-mono text-xs" required placeholder="Katalog buku terstruktur&#10;Kalkulasi denda otomatis&#10;Ekspor rekapitulasi"></textarea>
+                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Fitur Utama (Satu fitur per baris) (Opsional)</label>
+                    <textarea id="editProjectFeatures" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none font-mono text-xs" placeholder="Katalog buku terstruktur&#10;Kalkulasi denda otomatis&#10;Ekspor rekapitulasi"></textarea>
                 </div>
 
                 <!-- Upload Dokumentasi Gambar -->
@@ -1519,7 +1519,7 @@
                     <div>
                         <!-- Thumbnail Image with Overlay -->
                         <div class="relative aspect-video overflow-hidden bg-gray-900">
-                            <img src="${p.images[0]}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            ${p.images && p.images.length ? `<img src="${p.images[0]}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">` : `<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#10202a] to-[#171717]"><i class="fa-solid fa-laptop-code text-5xl text-cyan-400/50"></i></div>`}
                             <div class="absolute inset-0 bg-gradient-to-t from-[#171717] via-transparent to-transparent"></div>
                             <span class="absolute top-3 left-3 px-3 py-1 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-black/70 backdrop-blur-md text-cyan-300 border border-cyan-500/30">
                                 ${p.categoryLabel}
@@ -1913,8 +1913,8 @@
             } else {
                 titleEl.textContent = 'Tambah Proyek Baru';
                 document.getElementById('editProjectId').value = '';
-                // Default placeholder image
-                temporaryEditorImages = ['https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'];
+                // Dokumentasi gambar bersifat opsional. Proyek boleh disimpan tanpa gambar.
+                temporaryEditorImages = [];
             }
 
             renderEditorImagePreviews();
@@ -1979,10 +1979,6 @@
         }
 
         function removeEditorImage(index) {
-            if (temporaryEditorImages.length <= 1) {
-                alert('Proyek wajib memiliki minimal 1 gambar dokumentasi.');
-                return;
-            }
             temporaryEditorImages.splice(index, 1);
             renderEditorImagePreviews();
         }
@@ -1993,11 +1989,16 @@
             if (!checkAdminSession()) { alert('Silakan login kembali.'); await navigateToAdmin(); return; }
             const id = document.getElementById('editProjectId').value;
             const title = document.getElementById('editProjectTitle').value.trim();
+            if (!title) {
+                alert('Nama Judul Proyek wajib diisi.');
+                document.getElementById('editProjectTitle').focus();
+                return;
+            }
             const category = document.getElementById('editProjectCategory').value;
-            const summary = document.getElementById('editProjectSummary').value.trim();
-            const problem = document.getElementById('editProjectProblem').value.trim();
-            const solution = document.getElementById('editProjectSolution').value.trim();
-            const role = document.getElementById('editProjectRole').value.trim();
+            const summary = document.getElementById('editProjectSummary').value.trim() || '';
+            const problem = document.getElementById('editProjectProblem').value.trim() || '';
+            const solution = document.getElementById('editProjectSolution').value.trim() || '';
+            const role = document.getElementById('editProjectRole').value.trim() || '';
             const tech = document.getElementById('editProjectTech').value.split(',').map(t => t.trim()).filter(Boolean);
             const features = document.getElementById('editProjectFeatures').value.split('\n').map(f => f.trim()).filter(Boolean);
             const projectId = id || crypto.randomUUID();
