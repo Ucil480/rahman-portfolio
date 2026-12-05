@@ -48,6 +48,27 @@
             box-sizing: border-box;
             outline-color: #22D3EE;
         }
+
+        /* Mobile fix: keep the project editor's top reachable and allow scrolling in both directions. */
+        #projectEditorModal {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y;
+        }
+        @media (max-width: 639px) {
+            #projectEditorModal {
+                align-items: flex-start !important;
+                justify-content: center;
+                padding-top: max(1rem, env(safe-area-inset-top));
+                padding-bottom: max(1rem, env(safe-area-inset-bottom));
+            }
+            #projectEditorModal > .glass-card {
+                flex: 0 0 auto;
+                margin-top: 0;
+                margin-bottom: 0;
+                min-height: max-content;
+            }
+        }
         body {
             background-color: #050505;
             color: #F3F4F6;
@@ -1894,6 +1915,8 @@
             
             form.reset();
             temporaryEditorImages = [];
+            // Always open the editor from its first field, especially on mobile browsers.
+            modal.scrollTop = 0;
 
             if (mode === 'edit' && projectId) {
                 const project = projectsData.find(p => p.id === projectId);
