@@ -827,54 +827,37 @@
                     </div>
                 </div>
 
-                <!-- Bagian Penjelasan Rinci Proyek -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    
-                    <!-- Ringkasan & Masalah -->
+                <!-- Detail proyek ringkas -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="modalProjectInfo">
                     <div class="space-y-4">
-                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-                            <h5 class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1.5">Ringkasan Proyek</h5>
-                            <p id="modalSummary" class="text-gray-300">Deskripsi ringkasan proyek.</p>
+                        <div id="modalSummaryBox" class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                            <h5 class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1.5">Deskripsi</h5>
+                            <p id="modalSummary" class="text-gray-300"></p>
                         </div>
-
-                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-                            <h5 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-1.5">Latar Belakang Masalah</h5>
-                            <p id="modalProblem" class="text-gray-300">Masalah sebelum sistem dibangun.</p>
+                        <div id="modalProblemBox" class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                            <h5 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-1.5">Sebelum Menggunakan Sistem</h5>
+                            <p id="modalProblem" class="text-gray-300"></p>
                         </div>
                     </div>
-
-                    <!-- Solusi & Peran -->
                     <div class="space-y-4">
-                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-                            <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1.5">Solusi</h5>
-                            <p id="modalSolution" class="text-gray-300">Solusi sistemik yang diimplementasikan.</p>
-                        </div>
-
-                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-                            <h5 class="text-xs font-bold text-purple-400 uppercase tracking-wider mb-1.5">Peran Saya</h5>
-                            <p id="modalRole" class="text-gray-300 font-medium">Lead Developer / System Analyst.</p>
+                        <div id="modalSolutionBox" class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                            <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1.5">Pencapaian Setelah Menggunakan Sistem</h5>
+                            <p id="modalSolution" class="text-gray-300"></p>
                         </div>
                     </div>
-
                 </div>
 
-                <!-- Fitur Utama & Teknologi -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-white/10">
-                    <div>
-                        <h5 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Fitur Utama</h5>
-                        <ul id="modalFeatures" class="space-y-2 list-none text-gray-300">
-                            <!-- Injected dynamically -->
-                        </ul>
+                <!-- Fitur Sistem & Teknologi -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-white/10" id="modalExtraInfo">
+                    <div id="modalFeaturesBox">
+                        <h5 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Fitur Sistem</h5>
+                        <ul id="modalFeatures" class="space-y-2 list-none text-gray-300"></ul>
                     </div>
-
-                    <div>
+                    <div id="modalTechBox">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Teknologi yang Digunakan</h5>
-                        <div id="modalTech" class="flex flex-wrap gap-2">
-                            <!-- Injected dynamically -->
-                        </div>
+                        <div id="modalTech" class="flex flex-wrap gap-2"></div>
                     </div>
                 </div>
-
             </div>
 
             <!-- Footer Modal -->
@@ -1116,36 +1099,29 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Ringkasan Singkat (Summary) (Opsional)</label>
+                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Deskripsi (Opsional)</label>
                     <textarea id="editProjectSummary" rows="2" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" placeholder="Deskripsi singkat proyek untuk kartu galeri..."></textarea>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label class="block text-xs font-semibold text-rose-400 uppercase tracking-wider mb-2">Latar Belakang Masalah (Opsional)</label>
-                        <textarea id="editProjectProblem" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-rose-400 focus:outline-none" placeholder="Jelaskan kendala sebelum sistem dibuat..."></textarea>
+                        <label class="block text-xs font-semibold text-rose-400 uppercase tracking-wider mb-2">Sebelum Menggunakan Sistem (Opsional)</label>
+                        <textarea id="editProjectProblem" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-rose-400 focus:outline-none" placeholder="Ceritakan kondisi atau kendala sebelum sistem digunakan..."></textarea>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-2">Solusi Sistemik (Opsional)</label>
-                        <textarea id="editProjectSolution" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-emerald-400 focus:outline-none" placeholder="Jelaskan solusi dan arsitektur sistem..."></textarea>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Peran Saya (Role) (Opsional)</label>
-                        <input type="text" id="editProjectRole" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" placeholder="Contoh: End-to-End VBA Developer">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Teknologi (Pisahkan dengan koma) (Opsional)</label>
-                        <input type="text" id="editProjectTech" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" placeholder="Contoh: Excel VBA, UserForms, Barcode Reader">
+                        <label class="block text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-2">Pencapaian Setelah Menggunakan Sistem (Opsional)</label>
+                        <textarea id="editProjectSolution" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-emerald-400 focus:outline-none" placeholder="Jelaskan perubahan atau hasil yang diperoleh setelah sistem digunakan..."></textarea>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Fitur Utama (Satu fitur per baris) (Opsional)</label>
+                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Teknologi (Pisahkan dengan koma) (Opsional)</label>
+                    <input type="text" id="editProjectTech" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" placeholder="Contoh: Excel VBA, UserForms, Barcode Reader">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Fitur Sistem (Satu fitur per baris) (Opsional)</label>
                     <textarea id="editProjectFeatures" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none font-mono text-xs" placeholder="Katalog buku terstruktur&#10;Kalkulasi denda otomatis&#10;Ekspor rekapitulasi"></textarea>
                 </div>
 
@@ -1604,10 +1580,14 @@
 
             document.getElementById('modalCategory').textContent = project.categoryLabel;
             document.getElementById('modalTitle').textContent = project.title;
-            document.getElementById('modalSummary').textContent = project.summary;
-            document.getElementById('modalProblem').textContent = project.problem;
-            document.getElementById('modalSolution').textContent = project.solution;
-            document.getElementById('modalRole').textContent = project.role;
+            document.getElementById('modalSummary').textContent = project.summary || '';
+            document.getElementById('modalProblem').textContent = project.problem || '';
+            document.getElementById('modalSolution').textContent = project.solution || '';
+
+            // Sembunyikan bagian yang tidak diisi agar detail tetap ringkas.
+            document.getElementById('modalSummaryBox').classList.toggle('hidden', !project.summary);
+            document.getElementById('modalProblemBox').classList.toggle('hidden', !project.problem);
+            document.getElementById('modalSolutionBox').classList.toggle('hidden', !project.solution);
 
             // Features List
             const featContainer = document.getElementById('modalFeatures');
@@ -1625,6 +1605,9 @@
                     ${t}
                 </span>
             `).join('');
+            document.getElementById('modalFeaturesBox').classList.toggle('hidden', !project.features.length);
+            document.getElementById('modalTechBox').classList.toggle('hidden', !project.tech.length);
+            document.getElementById('modalExtraInfo').classList.toggle('hidden', !project.features.length && !project.tech.length);
 
             updateGalleryImage();
 
@@ -1929,7 +1912,6 @@
                 document.getElementById('editProjectSummary').value = project.summary;
                 document.getElementById('editProjectProblem').value = project.problem;
                 document.getElementById('editProjectSolution').value = project.solution;
-                document.getElementById('editProjectRole').value = project.role;
                 document.getElementById('editProjectTech').value = project.tech.join(', ');
                 document.getElementById('editProjectFeatures').value = project.features.join('\n');
                 temporaryEditorImages = [...project.images];
@@ -2021,7 +2003,7 @@
             const summary = document.getElementById('editProjectSummary').value.trim() || '';
             const problem = document.getElementById('editProjectProblem').value.trim() || '';
             const solution = document.getElementById('editProjectSolution').value.trim() || '';
-            const role = document.getElementById('editProjectRole').value.trim() || '';
+            const role = ''; // Kolom lama dipertahankan untuk kompatibilitas database.
             const tech = document.getElementById('editProjectTech').value.split(',').map(t => t.trim()).filter(Boolean);
             const features = document.getElementById('editProjectFeatures').value.split('\n').map(f => f.trim()).filter(Boolean);
             const projectId = id || crypto.randomUUID();
