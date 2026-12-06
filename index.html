@@ -41,11 +41,33 @@
     <!-- GSAP & ScrollTrigger CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
         * {
             box-sizing: border-box;
             outline-color: #22D3EE;
+        }
+
+        /* Mobile fix: keep the project editor's top reachable and allow scrolling in both directions. */
+        #projectEditorModal {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y;
+        }
+        @media (max-width: 639px) {
+            #projectEditorModal {
+                align-items: flex-start !important;
+                justify-content: center;
+                padding-top: max(1rem, env(safe-area-inset-top));
+                padding-bottom: max(1rem, env(safe-area-inset-bottom));
+            }
+            #projectEditorModal > .glass-card {
+                flex: 0 0 auto;
+                margin-top: 0;
+                margin-bottom: 0;
+                min-height: max-content;
+            }
         }
         body {
             background-color: #050505;
@@ -211,8 +233,8 @@
                     
                     <!-- Badge Status -->
                     <div class="hero-anim-item inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-950/20 backdrop-blur-md mb-6">
-                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-                        <span class="w-2 h-2 rounded-full bg-cyan-400 -ml-4"></span>
+                        <span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
+                        <span class="w-2 h-2 rounded-full bg-green-400 -ml-4"></span>
                         <span class="text-xs font-semibold tracking-widest uppercase text-cyan-300">
                             IT SPECIALIST | SYSTEM DEVELOPER
                         </span>
@@ -230,7 +252,7 @@
 
                     <!-- Deskripsi Hero -->
                     <p class="hero-anim-item text-base sm:text-lg md:text-xl text-gray-300 max-w-2xl leading-relaxed mb-10 font-light">
-                    Berfokus pada pengembangan sistem internal perusahaan, integrasi database antar-departemen, dan otomatisasi proses kerja serta pelaporan untuk menciptakan operasional yang lebih efisien, akurat, dan terstruktur.
+                        Berfokus pada pengembangan sistem internal perusahaan, integrasi database antar-departemen, dan otomatisasi proses kerja serta pelaporan untuk menciptakan operasional yang lebih efisien, akurat, dan terstruktur.
                     </p>
 
                     <!-- Tombol Aksi (CTA) -->
@@ -240,7 +262,7 @@
                             <i class="fa-solid fa-arrow-down text-xs"></i>
                         </a>
 
-                        <a href="https://drive.google.com/uc?export=download&id=1T-XztPPWcRtbgf-iu_nvF0imTUVOWUov" class="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold text-sm bg-[#171717]/80 hover:bg-[#1f2937] text-gray-200 border border-white/10 hover:border-cyan-400/40 transition-all duration-300 flex items-center justify-center gap-3 group">
+                        <a href="#kontak" onclick="handleDownloadCV(event)" class="w-full sm:w-auto px-8 py-4 rounded-xl font-semibold text-sm bg-[#171717]/80 hover:bg-[#1f2937] text-gray-200 border border-white/10 hover:border-cyan-400/40 transition-all duration-300 flex items-center justify-center gap-3 group">
                             <i class="fa-solid fa-file-arrow-down text-cyan-400 group-hover:translate-y-0.5 transition-transform"></i>
                             <span>Unduh CV</span>
                         </a>
@@ -249,7 +271,7 @@
                     <!-- Quick Metrics Micro-Bar -->
                     <div class="hero-anim-item mt-16 pt-8 border-t border-white/10 w-full grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
                         <div class="p-3">
-                            <div id="projectCount" class="font-heading font-extrabold text-2xl sm:text-3xl text-cyan-400">18</div>
+                            <div id="projectCount" class="font-heading font-extrabold text-2xl sm:text-3xl text-cyan-400">0</div>
                             <div class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Proyek Selesai</div>
                         </div>
                         <div class="p-3">
@@ -805,54 +827,37 @@
                     </div>
                 </div>
 
-                <!-- Bagian Penjelasan Rinci Proyek -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    
-                    <!-- Ringkasan & Masalah -->
+                <!-- Detail proyek ringkas -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="modalProjectInfo">
                     <div class="space-y-4">
-                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-                            <h5 class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1.5">Ringkasan Proyek</h5>
-                            <p id="modalSummary" class="text-gray-300">Deskripsi ringkasan proyek.</p>
+                        <div id="modalSummaryBox" class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                            <h5 class="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1.5">Deskripsi</h5>
+                            <p id="modalSummary" class="text-gray-300"></p>
                         </div>
-
-                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-                            <h5 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-1.5">Latar Belakang Masalah</h5>
-                            <p id="modalProblem" class="text-gray-300">Masalah sebelum sistem dibangun.</p>
+                        <div id="modalProblemBox" class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                            <h5 class="text-xs font-bold text-rose-400 uppercase tracking-wider mb-1.5">Sebelum Menggunakan Sistem</h5>
+                            <p id="modalProblem" class="text-gray-300"></p>
                         </div>
                     </div>
-
-                    <!-- Solusi & Peran -->
                     <div class="space-y-4">
-                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-                            <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1.5">Solusi</h5>
-                            <p id="modalSolution" class="text-gray-300">Solusi sistemik yang diimplementasikan.</p>
-                        </div>
-
-                        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-                            <h5 class="text-xs font-bold text-purple-400 uppercase tracking-wider mb-1.5">Peran Saya</h5>
-                            <p id="modalRole" class="text-gray-300 font-medium">Lead Developer / System Analyst.</p>
+                        <div id="modalSolutionBox" class="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                            <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1.5">Pencapaian Setelah Menggunakan Sistem</h5>
+                            <p id="modalSolution" class="text-gray-300"></p>
                         </div>
                     </div>
-
                 </div>
 
-                <!-- Fitur Utama & Teknologi -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-white/10">
-                    <div>
-                        <h5 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Fitur Utama</h5>
-                        <ul id="modalFeatures" class="space-y-2 list-none text-gray-300">
-                            <!-- Injected dynamically -->
-                        </ul>
+                <!-- Fitur Sistem & Teknologi -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-white/10" id="modalExtraInfo">
+                    <div id="modalFeaturesBox">
+                        <h5 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Fitur Sistem</h5>
+                        <ul id="modalFeatures" class="space-y-2 list-none text-gray-300"></ul>
                     </div>
-
-                    <div>
+                    <div id="modalTechBox">
                         <h5 class="text-xs font-bold text-white uppercase tracking-wider mb-3">Teknologi yang Digunakan</h5>
-                        <div id="modalTech" class="flex flex-wrap gap-2">
-                            <!-- Injected dynamically -->
-                        </div>
+                        <div id="modalTech" class="flex flex-wrap gap-2"></div>
                     </div>
                 </div>
-
             </div>
 
             <!-- Footer Modal -->
@@ -910,7 +915,7 @@
                         <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Username atau Email</label>
                         <div class="relative">
                             <i class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm"></i>
-                            <input type="text" id="adminUsername" placeholder="username" class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-cyan-400 focus:outline-none transition-colors" autocomplete="username" required>
+                            <input type="text" id="adminUsername" placeholder="admin@rahman.dev atau admin" class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:border-cyan-400 focus:outline-none transition-colors" autocomplete="username" required>
                         </div>
                     </div>
 
@@ -929,7 +934,7 @@
 
                     <div class="p-3.5 rounded-xl bg-blue-950/40 border border-blue-500/30 text-[11px] text-cyan-200 flex items-start gap-2.5">
                         <i class="fa-solid fa-shield-halved text-cyan-400 text-sm mt-0.5"></i>
-                        <span class="leading-relaxed">Masukkan username dan kata sandi administrator yang benar untuk melanjutkan.</span>
+                        <span class="leading-relaxed">Login diverifikasi langsung oleh Supabase Authentication. Hanya akun administrator yang terdaftar yang dapat mengelola proyek.</span>
                     </div>
 
                     <button type="submit" id="loginSubmitBtn" class="w-full py-4 rounded-xl font-semibold text-sm uppercase tracking-wider bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 text-white shadow-[0_0_20px_rgba(34,211,238,0.35)] hover:shadow-[0_0_30px_rgba(34,211,238,0.6)] hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2">
@@ -987,24 +992,24 @@
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
                     <div class="glass-card rounded-2xl p-5 border border-cyan-500/20">
                         <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Total Proyek</div>
-                        <div class="font-heading font-extrabold text-3xl text-cyan-400 mt-2" id="dashTotalProjects">18</div>
+                        <div class="font-heading font-extrabold text-3xl text-cyan-400 mt-2" id="dashTotalProjects">0</div>
                         <div class="text-[11px] text-gray-400 mt-1 flex items-center gap-1">
                             <i class="fa-solid fa-circle-check text-emerald-400"></i> Terpublikasi & Aktif
                         </div>
                     </div>
                     <div class="glass-card rounded-2xl p-5 border border-emerald-500/20">
                         <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold">VBA Excel</div>
-                        <div class="font-heading font-extrabold text-3xl text-emerald-400 mt-2" id="dashVbaProjects">7</div>
+                        <div class="font-heading font-extrabold text-3xl text-emerald-400 mt-2" id="dashVbaProjects">0</div>
                         <div class="text-[11px] text-gray-400 mt-1">Otomatisasi & Makro</div>
                     </div>
                     <div class="glass-card rounded-2xl p-5 border border-green-500/20">
                         <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Aplikasi Android</div>
-                        <div class="font-heading font-extrabold text-3xl text-green-400 mt-2" id="dashAndroidProjects">9</div>
+                        <div class="font-heading font-extrabold text-3xl text-green-400 mt-2" id="dashAndroidProjects">0</div>
                         <div class="text-[11px] text-gray-400 mt-1">Mobile Native / POS</div>
                     </div>
                     <div class="glass-card rounded-2xl p-5 border border-blue-500/20">
                         <div class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Sistem & Bot Web</div>
-                        <div class="font-heading font-extrabold text-3xl text-blue-400 mt-2" id="dashOtherProjects">2</div>
+                        <div class="font-heading font-extrabold text-3xl text-blue-400 mt-2" id="dashOtherProjects">0</div>
                         <div class="text-[11px] text-gray-400 mt-1">WhatsApp & Portal Web</div>
                     </div>
                 </div>
@@ -1072,7 +1077,7 @@
                     </div>
                     <div>
                         <h3 id="editorModalTitle" class="font-heading font-extrabold text-xl text-white">Form Pengelolaan Proyek</h3>
-                        <p class="text-xs text-gray-400">Simpan perubahan langsung ke database publik</p>
+                        <p class="text-xs text-gray-400">Cukup isi nama proyek; detail lainnya bisa dilengkapi nanti</p>
                     </div>
                 </div>
                 <button onclick="closeProjectEditorModal()" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-300 hover:text-white transition-colors">
@@ -1090,8 +1095,8 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Kategori Proyek *</label>
-                        <select id="editProjectCategory" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-gray-200 focus:border-cyan-400 focus:outline-none" required>
+                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Kategori Proyek (Opsional)</label>
+                        <select id="editProjectCategory" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-gray-200 focus:border-cyan-400 focus:outline-none">
                             <option value="vba">Microsoft Excel VBA</option>
                             <option value="android">Aplikasi Android</option>
                             <option value="whatsapp">WhatsApp Bot</option>
@@ -1101,37 +1106,30 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Ringkasan Singkat (Summary) *</label>
-                    <textarea id="editProjectSummary" rows="2" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" required placeholder="Deskripsi singkat proyek untuk kartu galeri..."></textarea>
+                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Deskripsi (Opsional)</label>
+                    <textarea id="editProjectSummary" rows="2" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" placeholder="Deskripsi singkat proyek untuk kartu galeri..."></textarea>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label class="block text-xs font-semibold text-rose-400 uppercase tracking-wider mb-2">Latar Belakang Masalah *</label>
-                        <textarea id="editProjectProblem" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-rose-400 focus:outline-none" required placeholder="Jelaskan kendala sebelum sistem dibuat..."></textarea>
+                        <label class="block text-xs font-semibold text-rose-400 uppercase tracking-wider mb-2">Sebelum Menggunakan Sistem (Opsional)</label>
+                        <textarea id="editProjectProblem" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-rose-400 focus:outline-none" placeholder="Ceritakan kondisi atau kendala sebelum sistem digunakan..."></textarea>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-2">Solusi Sistemik *</label>
-                        <textarea id="editProjectSolution" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-emerald-400 focus:outline-none" required placeholder="Jelaskan solusi dan arsitektur sistem..."></textarea>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Peran Saya (Role) *</label>
-                        <input type="text" id="editProjectRole" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" required placeholder="Contoh: End-to-End VBA Developer">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Teknologi (Pisahkan dengan koma) *</label>
-                        <input type="text" id="editProjectTech" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" required placeholder="Contoh: Excel VBA, UserForms, Barcode Reader">
+                        <label class="block text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-2">Pencapaian Setelah Menggunakan Sistem (Opsional)</label>
+                        <textarea id="editProjectSolution" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-emerald-400 focus:outline-none" placeholder="Jelaskan perubahan atau hasil yang diperoleh setelah sistem digunakan..."></textarea>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Fitur Utama (Satu fitur per baris) *</label>
-                    <textarea id="editProjectFeatures" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none font-mono text-xs" required placeholder="Katalog buku terstruktur&#10;Kalkulasi denda otomatis&#10;Ekspor rekapitulasi"></textarea>
+                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Teknologi (Pisahkan dengan koma) (Opsional)</label>
+                    <input type="text" id="editProjectTech" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none" placeholder="Contoh: Excel VBA, UserForms, Barcode Reader">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2">Fitur Sistem (Satu fitur per baris) (Opsional)</label>
+                    <textarea id="editProjectFeatures" rows="3" class="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-cyan-400 focus:outline-none font-mono text-xs" placeholder="Katalog buku terstruktur&#10;Kalkulasi denda otomatis&#10;Ekspor rekapitulasi"></textarea>
                 </div>
 
                 <!-- Upload Dokumentasi Gambar -->
@@ -1525,7 +1523,7 @@
                     <div>
                         <!-- Thumbnail Image with Overlay -->
                         <div class="relative aspect-video overflow-hidden bg-gray-900">
-                            <img src="${p.images[0]}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            ${p.images && p.images.length ? `<img src="${p.images[0]}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">` : `<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#10202a] to-[#171717]"><i class="fa-solid fa-laptop-code text-5xl text-cyan-400/50"></i></div>`}
                             <div class="absolute inset-0 bg-gradient-to-t from-[#171717] via-transparent to-transparent"></div>
                             <span class="absolute top-3 left-3 px-3 py-1 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-black/70 backdrop-blur-md text-cyan-300 border border-cyan-500/30">
                                 ${p.categoryLabel}
@@ -1589,10 +1587,14 @@
 
             document.getElementById('modalCategory').textContent = project.categoryLabel;
             document.getElementById('modalTitle').textContent = project.title;
-            document.getElementById('modalSummary').textContent = project.summary;
-            document.getElementById('modalProblem').textContent = project.problem;
-            document.getElementById('modalSolution').textContent = project.solution;
-            document.getElementById('modalRole').textContent = project.role;
+            document.getElementById('modalSummary').textContent = project.summary || '';
+            document.getElementById('modalProblem').textContent = project.problem || '';
+            document.getElementById('modalSolution').textContent = project.solution || '';
+
+            // Sembunyikan bagian yang tidak diisi agar detail tetap ringkas.
+            document.getElementById('modalSummaryBox').classList.toggle('hidden', !project.summary);
+            document.getElementById('modalProblemBox').classList.toggle('hidden', !project.problem);
+            document.getElementById('modalSolutionBox').classList.toggle('hidden', !project.solution);
 
             // Features List
             const featContainer = document.getElementById('modalFeatures');
@@ -1610,6 +1612,9 @@
                     ${t}
                 </span>
             `).join('');
+            document.getElementById('modalFeaturesBox').classList.toggle('hidden', !project.features.length);
+            document.getElementById('modalTechBox').classList.toggle('hidden', !project.tech.length);
+            document.getElementById('modalExtraInfo').classList.toggle('hidden', !project.features.length && !project.tech.length);
 
             updateGalleryImage();
 
@@ -1659,183 +1664,132 @@
             setTimeout(() => lb.classList.add('hidden'), 200);
         }
 
-        /* ================= 4. AUTHENTICATION & ADMIN DASHBOARD ENGINE ================= */
-        // Key Storage
-        const STORAGE_KEY_PROJECTS = 'rahman_dev_projects_v2';
-        const STORAGE_KEY_AUTH = 'rahman_dev_admin_session';
-        const STORAGE_KEY_ATTEMPTS = 'rahman_dev_login_attempts';
+        /* ================= 4. SUPABASE DATABASE & AUTHENTICATION ================= */
+        const SUPABASE_URL = 'https://etevleoidsrdehnmcklr.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_tEtEKPAMFXRKzjWVD03sZg_gZM45K0n';
+        const SUPABASE_BUCKET = 'project-images';
+        const ADMIN_EMAIL = 'abdurrahman.ar480@gmail.com';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        let currentAdminSession = null;
 
-        // Inisialisasi Database Proyek di Browser (Sinkronisasi Persisten)
-        function initProjectDatabase() {
-            const saved = localStorage.getItem(STORAGE_KEY_PROJECTS);
-            if (saved) {
-                try {
-                    const parsed = JSON.parse(saved);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        projectsData.length = 0;
-                        parsed.forEach(item => projectsData.push(item));
-                    }
-                } catch (e) {
-                    console.error('Failed to parse stored projects:', e);
-                }
-            } else {
-                saveProjectsToStorage();
-            }
-        }
+        function checkAdminSession() { return currentAdminSession; }
 
-        function saveProjectsToStorage() {
-            localStorage.setItem(STORAGE_KEY_PROJECTS, JSON.stringify(projectsData));
-        }
-
-        // Hashing & Security Helper (SHA-256 Mocked Standard for Client/Backend Verification)
-        async function sha256(message) {
-            const msgBuffer = new TextEncoder().encode(message);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-
-// Kredensial Administrator (Hash SHA-256)
-const ADMIN_SECURE_USER = 'ucil';
-const ADMIN_SECURE_EMAIL = 'abdurrahman.ar480@gmail.com';
-const ADMIN_PASSWORD_HASH = '5cb3c706bbf09d37b1c5479aea52b02c1a2c78d8a0fe42d56be974d23790a601';
-
-        function checkAdminSession() {
-            const sessionRaw = sessionStorage.getItem(STORAGE_KEY_AUTH) || localStorage.getItem(STORAGE_KEY_AUTH);
-            if (!sessionRaw) return null;
+        async function initProjectDatabase() {
             try {
-                const session = JSON.parse(sessionRaw);
-                // Cek masa berlaku session (3 Jam)
-                if (Date.now() > session.expiresAt) {
-                    handleAdminLogout(false);
-                    return null;
-                }
-                return session;
-            } catch (e) {
-                return null;
+                const { data, error } = await supabaseClient.from('projects').select('*').order('display_order', { ascending: true }).order('created_at', { ascending: true });
+                if (error) throw error;
+                // Selalu samakan data di browser dengan database online.
+                // Jika tabel kosong, projectsData juga harus menjadi kosong (bukan menampilkan 18 data contoh).
+                const rows = (data || []).map(row => ({
+                    id: row.id,
+                    title: row.title,
+                    category: row.category,
+                    categoryLabel: row.category_label || categoryLabelFrom(row.category),
+                    summary: row.summary || row.description || '',
+                    problem: row.problem || '',
+                    solution: row.solution || row.detail || '',
+                    role: row.role || '',
+                    tech: Array.isArray(row.technologies) ? row.technologies : [],
+                    features: Array.isArray(row.features) ? row.features : [],
+                    images: Array.isArray(row.images) ? row.images : (row.image_url ? [row.image_url] : [])
+                }));
+                projectsData.splice(0, projectsData.length, ...rows);
+            } catch (error) {
+                console.error('Gagal memuat proyek Supabase:', error);
+                showPublicDatabaseNotice('Data proyek belum dapat dimuat. Periksa koneksi Supabase dan kebijakan akses.');
             }
         }
 
-        // Navigasi ke Area Admin
-        function navigateToAdmin() {
+        function categoryLabelFrom(category) {
+            return ({ vba: 'Microsoft Excel VBA', android: 'Aplikasi Android', whatsapp: 'WhatsApp Automation', web: 'Website & Web Application' })[category] || category;
+        }
+
+        function showPublicDatabaseNotice(message) {
+            console.warn(message);
+        }
+
+        async function uploadProjectImages(images, projectId) {
+            const urls = [];
+            for (let i = 0; i < images.length; i++) {
+                const item = images[i];
+                if (!item || !item.startsWith('data:')) { urls.push(item); continue; }
+                const response = await fetch(item);
+                const blob = await response.blob();
+                const ext = (blob.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
+                const path = `${projectId}/${Date.now()}-${i}.${ext}`;
+                const { error } = await supabaseClient.storage.from(SUPABASE_BUCKET).upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: true });
+                if (error) throw error;
+                const { data } = supabaseClient.storage.from(SUPABASE_BUCKET).getPublicUrl(path);
+                urls.push(data.publicUrl);
+            }
+            return urls;
+        }
+
+
+        async function navigateToAdmin() {
             const container = document.getElementById('adminPortalContainer');
             const loginView = document.getElementById('adminLoginView');
             const dashView = document.getElementById('adminDashboardView');
-
             container.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
-
-            const activeSession = checkAdminSession();
-            if (activeSession) {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            currentAdminSession = session;
+            if (session) {
                 window.location.hash = '/admin/dashboard';
-                loginView.classList.add('hidden');
-                dashView.classList.remove('hidden');
-                renderDashboardMetrics();
-                renderDashboardTable();
+                loginView.classList.add('hidden'); dashView.classList.remove('hidden');
+                try {
+                    await initProjectDatabase();
+                    renderDashboardMetrics(); renderDashboardTable(); renderProjects('all');
+                } catch (error) {
+                    showLoginAlert('error', 'Gagal memuat database: ' + (error.message || 'Periksa pengaturan Supabase.'));
+                }
             } else {
                 window.location.hash = '/admin/login';
-                loginView.classList.remove('hidden');
-                dashView.classList.add('hidden');
+                loginView.classList.remove('hidden'); dashView.classList.add('hidden');
                 resetLoginForm();
             }
         }
 
         function exitAdminPortal() {
-            const container = document.getElementById('adminPortalContainer');
-            container.classList.add('hidden');
-            document.body.style.overflow = '';
-            window.location.hash = '';
+            document.getElementById('adminPortalContainer').classList.add('hidden');
+            document.body.style.overflow = ''; window.location.hash = '';
             renderProjects('all');
         }
 
         function togglePasswordVisibility(inputId, btn) {
-            const input = document.getElementById(inputId);
-            const icon = btn.querySelector('i');
-            if (input.type === 'password') {
-                input.type = 'text';
-                icon.classList.replace('fa-eye', 'fa-eye-slash');
-            } else {
-                input.type = 'password';
-                icon.classList.replace('fa-eye-slash', 'fa-eye');
-            }
+            const input = document.getElementById(inputId); const icon = btn.querySelector('i');
+            if (input.type === 'password') { input.type = 'text'; icon.classList.replace('fa-eye', 'fa-eye-slash'); }
+            else { input.type = 'password'; icon.classList.replace('fa-eye-slash', 'fa-eye'); }
         }
 
         function showLoginAlert(type, message) {
             const alert = document.getElementById('loginAlert');
-            alert.className = type === 'error'
-                ? 'mb-6 p-4 rounded-xl text-xs flex items-start gap-3 bg-rose-950/60 border border-rose-500/40 text-rose-200'
-                : 'mb-6 p-4 rounded-xl text-xs flex items-start gap-3 bg-emerald-950/60 border border-emerald-500/40 text-emerald-200';
-            
-            alert.innerHTML = `
-                <i class="fa-solid ${type === 'error' ? 'fa-triangle-exclamation text-rose-400' : 'fa-circle-check text-emerald-400'} text-base mt-0.5"></i>
-                <div class="leading-relaxed font-medium">${message}</div>
-            `;
+            alert.className = type === 'error' ? 'mb-6 p-4 rounded-xl text-xs flex items-start gap-3 bg-rose-950/60 border border-rose-500/40 text-rose-200' : 'mb-6 p-4 rounded-xl text-xs flex items-start gap-3 bg-emerald-950/60 border border-emerald-500/40 text-emerald-200';
+            alert.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-triangle-exclamation text-rose-400' : 'fa-circle-check text-emerald-400'} text-base mt-0.5"></i><div class="leading-relaxed font-medium">${message}</div>`;
             alert.classList.remove('hidden');
         }
+        function resetLoginForm() { document.getElementById('adminLoginForm').reset(); document.getElementById('loginAlert').classList.add('hidden'); }
 
-        function resetLoginForm() {
-            document.getElementById('adminLoginForm').reset();
-            document.getElementById('loginAlert').classList.add('hidden');
-        }
-
-        // Proses Login tanpa penguncian percobaan di browser
         async function handleAdminAuth(e) {
             e.preventDefault();
-
-            const userInput = document.getElementById('adminUsername').value.trim();
-            const passInput = document.getElementById('adminPassword').value;
-
+            const userInput = document.getElementById('adminUsername').value.trim().toLowerCase();
+            const password = document.getElementById('adminPassword').value;
+            const email = (userInput === 'ucil' || userInput === ADMIN_EMAIL) ? ADMIN_EMAIL : userInput;
             const submitBtn = document.getElementById('loginSubmitBtn');
-            const btnText = document.getElementById('loginBtnText');
-            const btnIcon = document.getElementById('loginBtnIcon');
-
-            btnText.textContent = 'MEMVERIFIKASI...';
-            btnIcon.className = 'fa-solid fa-spinner fa-spin text-xs';
-            submitBtn.disabled = true;
-
-            const computedHash = await sha256(passInput);
-
-            // Simulasi latensi backend verifikasi
-            setTimeout(() => {
-                const isUserValid = (userInput.toLowerCase() === ADMIN_SECURE_USER || userInput.toLowerCase() === ADMIN_SECURE_EMAIL);
-                const isPassValid = (computedHash === ADMIN_PASSWORD_HASH);
-
-                if (isUserValid && isPassValid) {
-                    // Buat Token Sesi (Berlaku 3 Jam)
-                    const sessionData = {
-                        token: 'SECURE_TOKEN_' + Math.random().toString(36).substring(2) + Date.now().toString(36),
-                        username: 'Abdurrahman Nur Alfath',
-                        role: 'Super Administrator',
-                        createdAt: Date.now(),
-                        expiresAt: Date.now() + (3 * 60 * 60 * 1000)
-                    };
-
-                    sessionStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify(sessionData));
-                    showLoginAlert('success', 'Autentikasi berhasil! Mengalihkan ke Dashboard Administrator...');
-
-                    setTimeout(() => {
-                        submitBtn.disabled = false;
-                        btnText.textContent = 'MASUK KE DASHBOARD';
-                        btnIcon.className = 'fa-solid fa-arrow-right text-xs';
-                        navigateToAdmin();
-                    }, 600);
-                } else {
-                    showLoginAlert('error', 'Username atau kata sandi tidak cocok. Silakan periksa kembali.');
-
-                    submitBtn.disabled = false;
-                    btnText.textContent = 'MASUK KE DASHBOARD';
-                    btnIcon.className = 'fa-solid fa-arrow-right text-xs';
-                }
-            }, 500);
+            const btnText = document.getElementById('loginBtnText'); const btnIcon = document.getElementById('loginBtnIcon');
+            btnText.textContent = 'MEMVERIFIKASI...'; btnIcon.className = 'fa-solid fa-spinner fa-spin text-xs'; submitBtn.disabled = true;
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            submitBtn.disabled = false; btnText.textContent = 'MASUK KE DASHBOARD'; btnIcon.className = 'fa-solid fa-arrow-right text-xs';
+            if (error) { showLoginAlert('error', 'Login gagal. Periksa username/email dan kata sandi.'); return; }
+            currentAdminSession = data.session;
+            showLoginAlert('success', 'Login berhasil. Membuka dashboard administrator...');
+            await navigateToAdmin();
         }
 
-        function handleAdminLogout(notify = true) {
-            sessionStorage.removeItem(STORAGE_KEY_AUTH);
-            localStorage.removeItem(STORAGE_KEY_AUTH);
-            if (notify) {
-                alert('Anda telah berhasil keluar dari Dashboard Administrator.');
-            }
-            navigateToAdmin();
+        async function handleAdminLogout(notify = true) {
+            await supabaseClient.auth.signOut(); currentAdminSession = null;
+            if (notify) alert('Anda telah berhasil keluar dari Dashboard Administrator.');
+            await navigateToAdmin();
         }
 
         /* ================= 5. DASHBOARD PROYEK MANAGER (CRUD & STORAGE) ================= */
@@ -1951,6 +1905,8 @@ const ADMIN_PASSWORD_HASH = '5cb3c706bbf09d37b1c5479aea52b02c1a2c78d8a0fe42d56be
             
             form.reset();
             temporaryEditorImages = [];
+            // Always open the editor from its first field, especially on mobile browsers.
+            modal.scrollTop = 0;
 
             if (mode === 'edit' && projectId) {
                 const project = projectsData.find(p => p.id === projectId);
@@ -1963,15 +1919,14 @@ const ADMIN_PASSWORD_HASH = '5cb3c706bbf09d37b1c5479aea52b02c1a2c78d8a0fe42d56be
                 document.getElementById('editProjectSummary').value = project.summary;
                 document.getElementById('editProjectProblem').value = project.problem;
                 document.getElementById('editProjectSolution').value = project.solution;
-                document.getElementById('editProjectRole').value = project.role;
                 document.getElementById('editProjectTech').value = project.tech.join(', ');
                 document.getElementById('editProjectFeatures').value = project.features.join('\n');
                 temporaryEditorImages = [...project.images];
             } else {
                 titleEl.textContent = 'Tambah Proyek Baru';
                 document.getElementById('editProjectId').value = '';
-                // Default placeholder image
-                temporaryEditorImages = ['https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'];
+                // Dokumentasi gambar bersifat opsional. Proyek boleh disimpan tanpa gambar.
+                temporaryEditorImages = [];
             }
 
             renderEditorImagePreviews();
@@ -2036,118 +1991,74 @@ const ADMIN_PASSWORD_HASH = '5cb3c706bbf09d37b1c5479aea52b02c1a2c78d8a0fe42d56be
         }
 
         function removeEditorImage(index) {
-            if (temporaryEditorImages.length <= 1) {
-                alert('Proyek wajib memiliki minimal 1 gambar dokumentasi.');
-                return;
-            }
             temporaryEditorImages.splice(index, 1);
             renderEditorImagePreviews();
         }
 
-        // Save Project (Create / Update)
-        function handleSaveProject(e) {
+        // Simpan proyek ke Supabase (bukan LocalStorage)
+        async function handleSaveProject(e) {
             e.preventDefault();
-
-            const session = checkAdminSession();
-            if (!session) {
-                alert('Sesi Anda telah kedaluwarsa. Silakan login kembali.');
-                handleAdminLogout(false);
-                return;
-            }
-
+            if (!checkAdminSession()) { alert('Silakan login kembali.'); await navigateToAdmin(); return; }
             const id = document.getElementById('editProjectId').value;
             const title = document.getElementById('editProjectTitle').value.trim();
-            const category = document.getElementById('editProjectCategory').value;
-            const summary = document.getElementById('editProjectSummary').value.trim();
-            const problem = document.getElementById('editProjectProblem').value.trim();
-            const solution = document.getElementById('editProjectSolution').value.trim();
-            const role = document.getElementById('editProjectRole').value.trim();
-            
-            const tech = document.getElementById('editProjectTech').value
-                .split(',')
-                .map(t => t.trim())
-                .filter(t => t.length > 0);
-
-            const features = document.getElementById('editProjectFeatures').value
-                .split('\n')
-                .map(f => f.trim())
-                .filter(f => f.length > 0);
-
-            let categoryLabel = 'Aplikasi Android';
-            if (category === 'vba') categoryLabel = 'Microsoft Excel VBA';
-            else if (category === 'whatsapp') categoryLabel = 'WhatsApp Automation';
-            else if (category === 'web') categoryLabel = 'Website & Web Application';
-
-            if (temporaryEditorImages.length === 0) {
-                temporaryEditorImages.push('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80');
-            }
-
-            if (id) {
-                // Update Existing
-                const idx = projectsData.findIndex(p => p.id === id);
-                if (idx !== -1) {
-                    projectsData[idx] = {
-                        ...projectsData[idx],
-                        title, category, categoryLabel, summary, problem, solution, role, tech, features,
-                        images: [...temporaryEditorImages]
-                    };
-                }
-            } else {
-                // Create New
-                const newId = category + '-' + Date.now();
-                projectsData.unshift({
-                    id: newId,
-                    category, categoryLabel, title, summary, problem, solution, role, tech, features,
-                    images: [...temporaryEditorImages]
-                });
-            }
-
-            saveProjectsToStorage();
-            renderDashboardMetrics();
-            renderDashboardTable();
-            renderProjects('all');
-            closeProjectEditorModal();
-
-            alert('Proyek berhasil disimpan dan diperbarui di website publik!');
-        }
-
-        // Delete Project
-        function handleDeleteProject(id) {
-            const session = checkAdminSession();
-            if (!session) {
-                alert('Akses ditolak: Autentikasi sesi administrator diperlukan.');
+            if (!title) {
+                alert('Nama Judul Proyek wajib diisi.');
+                document.getElementById('editProjectTitle').focus();
                 return;
             }
-
-            const p = projectsData.find(item => item.id === id);
-            if (!p) return;
-
-            if (confirm(`Apakah Anda yakin ingin menghapus proyek "${p.title}" secara permanen?`)) {
-                const idx = projectsData.findIndex(item => item.id === id);
-                if (idx !== -1) {
-                    projectsData.splice(idx, 1);
-                    saveProjectsToStorage();
-                    renderDashboardMetrics();
-                    renderDashboardTable();
-                    renderProjects('all');
-                }
-            }
+            const category = document.getElementById('editProjectCategory').value;
+            const summary = document.getElementById('editProjectSummary').value.trim() || '';
+            const problem = document.getElementById('editProjectProblem').value.trim() || '';
+            const solution = document.getElementById('editProjectSolution').value.trim() || '';
+            const role = ''; // Kolom lama dipertahankan untuk kompatibilitas database.
+            const tech = document.getElementById('editProjectTech').value.split(',').map(t => t.trim()).filter(Boolean);
+            const features = document.getElementById('editProjectFeatures').value.split('\n').map(f => f.trim()).filter(Boolean);
+            const projectId = id || crypto.randomUUID();
+            try {
+                const images = await uploadProjectImages(temporaryEditorImages, projectId);
+                const row = {
+                    id: projectId, title, category, category_label: categoryLabelFrom(category),
+                    description: summary, summary, problem, solution, detail: solution, role,
+                    technologies: tech, features, images, image_url: images[0] || null,
+                    display_order: id ? Math.max(0, projectsData.findIndex(p => p.id === id)) : 0,
+                    updated_at: new Date().toISOString()
+                };
+                const result = id
+                    ? await supabaseClient.from('projects').update(row).eq('id', id)
+                    : await supabaseClient.from('projects').insert(row);
+                if (result.error) throw result.error;
+                await initProjectDatabase(); renderDashboardMetrics(); renderDashboardTable(); renderProjects('all');
+                closeProjectEditorModal(); alert('Proyek berhasil disimpan ke database online.');
+            } catch (error) { console.error(error); alert('Gagal menyimpan proyek: ' + (error.message || 'Periksa kebijakan RLS dan Storage.')); }
         }
 
-        // Move Order Up/Down
-        function moveProjectOrder(id, direction) {
-            const idx = projectsData.findIndex(p => p.id === id);
-            if (idx === -1) return;
-            const newIdx = idx + direction;
-            if (newIdx < 0 || newIdx >= projectsData.length) return;
+        // Hapus proyek dari Supabase
+        async function handleDeleteProject(id) {
+            if (!checkAdminSession()) { alert('Akses ditolak. Silakan login kembali.'); return; }
+            const project = projectsData.find(item => item.id === id); if (!project) return;
+            if (!confirm(`Apakah Anda yakin ingin menghapus proyek "${project.title}" secara permanen?`)) return;
+            const { error } = await supabaseClient.from('projects').delete().eq('id', id);
+            if (error) { alert('Gagal menghapus proyek: ' + error.message); return; }
+            await initProjectDatabase(); renderDashboardMetrics(); renderDashboardTable(); renderProjects('all');
+        }
 
-            const temp = projectsData[idx];
-            projectsData[idx] = projectsData[newIdx];
-            projectsData[newIdx] = temp;
+        async function moveProjectOrder(id, direction) {
+            if (!checkAdminSession()) return;
+            const idx = projectsData.findIndex(p => p.id === id); const newIdx = idx + direction;
+            if (idx < 0 || newIdx < 0 || newIdx >= projectsData.length) return;
+            const reordered = [...projectsData]; const [moved] = reordered.splice(idx, 1); reordered.splice(newIdx, 0, moved);
+            try {
+                for (let i = 0; i < reordered.length; i++) {
+                    const { error } = await supabaseClient.from('projects').update({ display_order: i }).eq('id', reordered[i].id);
+                    if (error) throw error;
+                }
+                await initProjectDatabase(); renderDashboardTable(); renderProjects('all');
+            } catch (error) { alert('Gagal mengubah urutan: ' + error.message); }
+        }
 
-            saveProjectsToStorage();
-            renderDashboardTable();
-            renderProjects('all');
+        function handleDownloadCV(e) {
+            e.preventDefault();
+            alert('Mengunduh Curriculum Vitae: Abdurrahman Nur Alfath, S.Tr.Kom.');
         }
 
         /* ================= 5. MOBILE MENU LOGIC ================= */
@@ -2236,9 +2147,9 @@ function initGSAPAnimations() {
 
         /* ================= 8. INITIALIZATION ON DOM READY & ROUTING ================= */
         document.addEventListener('DOMContentLoaded', () => {
-            initProjectDatabase();
-            renderProjects('all');
-            
+            initProjectDatabase().then(() => renderProjects('all'));
+            supabaseClient.auth.getSession().then(({ data: { session } }) => { currentAdminSession = session; });
+            supabaseClient.auth.onAuthStateChange((_event, session) => { currentAdminSession = session; });
             initGSAPAnimations();
 
             // Hash Router Listener untuk /admin/login dan /admin/dashboard
