@@ -11,7 +11,7 @@
     <!-- Google Fonts: Inter & Manrope -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -170,6 +170,15 @@
             background-image: radial-gradient(rgba(34, 211, 238, 0.08) 1px, transparent 1px);
             background-size: 32px 32px;
         }
+
+        
+/* Pengaman agar konten pengalaman dan kontak
+   tidak hilang jika animasi gagal dijalankan */
+#pengalaman .scroll-reveal,
+#kontak .scroll-reveal {
+    visibility: visible;
+}
+
     </style>
 </head>
 <body class="relative antialiased selection:bg-cyan-500 selection:text-black">
@@ -1491,7 +1500,7 @@
                 problem: 'Komunikasi antara tim purchasing kantor dan staf gudang sering terjadi misskomunikasi mengenai status barang yang tiba.',
                 solution: 'Membangun platform web terpusat di mana PO purchasing langsung terhubung dengan modul checklist penerimaan staf gudang.',
                 features: ['Dashboard status pengadaan barang', 'Matching otomatis PO vs Bukti Penerimaan Barang (BPB)', 'Histori mutasi gudang lengkap', 'Akses bertingkat (Role-Based Access)'],
-                tech: ['HTML5 / Modern JS', 'PHP Backend / API', 'MySQL Database', 'Tailwind CSS'],
+                tech: ['HTML5 / Modern JS', 'PHP Backend / API', 'MySQL Database', 'Tailwind '],
                 role: 'Full-stack Web Developer',
                 images: [
                     'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
@@ -1655,15 +1664,31 @@
             document.body.style.overflow = 'hidden';
         }
 
-        function hideProjectModal() {
-            const modal = document.getElementById('projectModal');
-            modal.classList.add('opacity-0');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                const lightbox = document.getElementById('lightboxModal');
-                if (!lightbox || lightbox.classList.contains('hidden')) document.body.style.overflow = '';
-            }, 300);
+
+function hideProjectModal() {
+    const modal = document.getElementById('projectModal');
+
+    modal.classList.add('opacity-0');
+
+    setTimeout(() => {
+        modal.classList.add('hidden');
+
+        const lightbox = document.getElementById('lightboxModal');
+
+        if (!lightbox || lightbox.classList.contains('hidden')) {
+            document.body.style.overflow = '';
+
+            // Pulihkan perhitungan animasi setelah modal ditutup
+            requestAnimationFrame(() => {
+                if (window.ScrollTrigger) {
+                    ScrollTrigger.refresh(true);
+                    ScrollTrigger.update();
+                }
+            });
         }
+    }, 300);
+}
+
 
         function closeProjectModal() {
             if (history.state?.rahmanOverlay === 'project') history.back();
@@ -2282,6 +2307,7 @@
         });
 
         /* ================= 6. BACKGROUND THREE.JS: CARBON FIBER & ELECTRIC FLOW ================= */
+
 function initGSAPAnimations() {
     if (typeof gsap === 'undefined' ||
         typeof ScrollTrigger === 'undefined') {
@@ -2291,12 +2317,9 @@ function initGSAPAnimations() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    // HERO ANIMATION
+    // Animasi halaman utama
     gsap.fromTo('.hero-anim-item',
-        {
-            opacity: 0,
-            y: 25
-        },
+        { opacity: 0, y: 25 },
         {
             opacity: 1,
             y: 0,
@@ -2307,11 +2330,8 @@ function initGSAPAnimations() {
         }
     );
 
-    // SATU SISTEM UNTUK SEMUA ANIMASI SCROLL
-    const revealElements = gsap.utils.toArray('.scroll-reveal');
-
-    revealElements.forEach((el) => {
-
+    // Animasi elemen saat masuk area layar
+    gsap.utils.toArray('.scroll-reveal').forEach((el) => {
         gsap.fromTo(el,
             {
                 opacity: 0,
@@ -2323,23 +2343,25 @@ function initGSAPAnimations() {
                 duration: 0.55,
                 ease: 'power2.out',
                 overwrite: 'auto',
-
+                clearProps: 'transform',
                 scrollTrigger: {
                     trigger: el,
                     start: 'top 92%',
                     toggleActions: 'play none none none',
-                    once: true
+                    once: true,
+                    invalidateOnRefresh: true
                 }
             }
         );
-
     });
 
-    // Refresh setelah seluruh animasi dibuat
+    // Perbarui perhitungan posisi setelah semua animasi dibuat
     requestAnimationFrame(() => {
-        ScrollTrigger.refresh();
+        ScrollTrigger.refresh(true);
+        ScrollTrigger.update();
     });
 }
+
 
 
         /* ================= 8. INITIALIZATION ON DOM READY & ROUTING ================= */
