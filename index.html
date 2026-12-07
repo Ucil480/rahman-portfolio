@@ -1844,30 +1844,6 @@ function hideProjectModal() {
             }
         });
 
-        // Geser kiri/kanan pada area foto untuk berpindah gambar (HP/tablet).
-        // Ambang 45px mencegah perpindahan karena sentuhan kecil.
-        function enableGallerySwipe(elementId) {
-            const area = document.getElementById(elementId);
-            if (!area) return;
-            let startX = 0;
-            let startY = 0;
-            area.addEventListener('touchstart', event => {
-                if (!event.touches || event.touches.length !== 1) return;
-                startX = event.touches[0].clientX;
-                startY = event.touches[0].clientY;
-            }, { passive: true });
-            area.addEventListener('touchend', event => {
-                if (!event.changedTouches || event.changedTouches.length !== 1) return;
-                const dx = event.changedTouches[0].clientX - startX;
-                const dy = event.changedTouches[0].clientY - startY;
-                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-                    slideGallery(dx < 0 ? 1 : -1);
-                }
-            }, { passive: true });
-        }
-
-        enableGallerySwipe('gallerySwipeArea');
-        enableGallerySwipe('lightboxModal');
 
         // Navigasi keyboard saat detail proyek/lightbox sedang terbuka.
         document.addEventListener('keydown', event => {
