@@ -138,6 +138,14 @@
             background: linear-gradient(90deg, transparent, #22D3EE, #2563EB, transparent);
         }
 
+        /* Galeri proyek: dukungan swipe di HP */
+        .gallery-swipe-area { touch-action: pan-y; }
+        .gallery-nav-btn { z-index: 5; }
+        #lightboxModal { touch-action: pan-y; }
+        @media (max-width: 640px) {
+            .gallery-nav-btn { width: 2.75rem; height: 2.75rem; }
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
@@ -803,7 +811,7 @@
                     
                     <div class="relative rounded-xl overflow-hidden border border-white/10 bg-black/50 group">
                         <!-- Gambar Aktif Galeri -->
-                        <div class="relative aspect-video sm:aspect-[16/9] w-full overflow-hidden flex items-center justify-center bg-gray-950 cursor-pointer" onclick="openLightbox()">
+                        <div id="gallerySwipeArea" class="gallery-swipe-area relative aspect-video sm:aspect-[16/9] w-full overflow-hidden flex items-center justify-center bg-gray-950 cursor-pointer" onclick="openLightbox()">
                             <img id="galleryMainImg" src="" alt="Dokumentasi Proyek" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
                             <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                                 <span class="px-4 py-2 rounded-lg bg-black/70 backdrop-blur-md text-white text-xs font-medium border border-white/20">
@@ -813,10 +821,10 @@
                         </div>
 
                         <!-- Tombol Prev / Next Slider -->
-                        <button onclick="slideGallery(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 border border-white/20 text-white flex items-center justify-center hover:bg-cyan-500 hover:text-black transition-all">
+                        <button type="button" onclick="event.stopPropagation(); slideGallery(-1)" aria-label="Foto sebelumnya" class="gallery-nav-btn absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 border border-white/30 text-white flex items-center justify-center hover:bg-cyan-500 hover:text-black transition-all shadow-lg">
                             <i class="fa-solid fa-chevron-left text-xs"></i>
                         </button>
-                        <button onclick="slideGallery(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 border border-white/20 text-white flex items-center justify-center hover:bg-cyan-500 hover:text-black transition-all">
+                        <button type="button" onclick="event.stopPropagation(); slideGallery(1)" aria-label="Foto berikutnya" class="gallery-nav-btn absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 border border-white/30 text-white flex items-center justify-center hover:bg-cyan-500 hover:text-black transition-all shadow-lg">
                             <i class="fa-solid fa-chevron-right text-xs"></i>
                         </button>
 
@@ -872,10 +880,17 @@
 
     <!-- ================= FULLSCREEN LIGHTBOX IMAGE VIEWER ================= -->
     <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/95 p-4 flex items-center justify-center opacity-0 transition-opacity duration-200">
-        <button onclick="closeLightbox()" class="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl transition-all">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 z-20 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl transition-all" aria-label="Tutup gambar">
             <i class="fa-solid fa-xmark"></i>
         </button>
-        <img id="lightboxImg" src="" alt="Perbesar Gambar" class="max-w-[95vw] max-h-[90vh] object-contain rounded-lg border border-white/20 shadow-2xl">
+        <button type="button" onclick="slideGallery(-1); syncLightboxImage();" aria-label="Foto sebelumnya" class="absolute left-3 sm:left-8 z-20 w-11 h-11 rounded-full bg-black/70 border border-white/30 text-white flex items-center justify-center hover:bg-cyan-500 hover:text-black">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <img id="lightboxImg" src="" alt="Perbesar Gambar" class="max-w-[85vw] max-h-[90vh] object-contain rounded-lg border border-white/20 shadow-2xl">
+        <button type="button" onclick="slideGallery(1); syncLightboxImage();" aria-label="Foto berikutnya" class="absolute right-3 sm:right-8 z-20 w-11 h-11 rounded-full bg-black/70 border border-white/30 text-white flex items-center justify-center hover:bg-cyan-500 hover:text-black">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <div id="lightboxCounter" class="absolute bottom-5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/70 border border-white/20 text-xs font-mono text-cyan-300">1 / 1</div>
     </div>
 
     <!-- ================= HALAMAN ADMIN: LOGIN & DASHBOARD VIEW CONTAINER ================= -->
@@ -1619,6 +1634,10 @@
             updateGalleryImage();
 
             const modal = document.getElementById('projectModal');
+            // Tambahkan riwayat khusus agar tombol Kembali HP menutup modal, bukan meninggalkan website.
+            if (history.state?.rahmanOverlay !== 'project') {
+                history.pushState({ ...(history.state || {}), rahmanOverlay: 'project' }, '', location.href);
+            }
             modal.classList.remove('hidden');
             setTimeout(() => {
                 modal.classList.remove('opacity-0');
@@ -1626,43 +1645,125 @@
             document.body.style.overflow = 'hidden';
         }
 
-        function closeProjectModal() {
+        function hideProjectModal() {
             const modal = document.getElementById('projectModal');
             modal.classList.add('opacity-0');
             setTimeout(() => {
                 modal.classList.add('hidden');
-                document.body.style.overflow = '';
+                const lightbox = document.getElementById('lightboxModal');
+                if (!lightbox || lightbox.classList.contains('hidden')) document.body.style.overflow = '';
             }, 300);
+        }
+
+        function closeProjectModal() {
+            if (history.state?.rahmanOverlay === 'project') history.back();
+            else hideProjectModal();
         }
 
         function updateGalleryImage() {
             const img = document.getElementById('galleryMainImg');
             const counter = document.getElementById('galleryCounter');
-            img.src = currentProjectImages[currentImageIdx];
-            counter.textContent = `${currentImageIdx + 1} / ${currentProjectImages.length}`;
+            const hasImages = currentProjectImages.length > 0;
+            img.src = hasImages ? currentProjectImages[currentImageIdx] : '';
+            counter.textContent = hasImages ? `${currentImageIdx + 1} / ${currentProjectImages.length}` : '0 / 0';
+            document.querySelectorAll('.gallery-nav-btn').forEach(btn => {
+                btn.classList.toggle('hidden', currentProjectImages.length <= 1);
+            });
         }
 
         function slideGallery(direction) {
+            if (currentProjectImages.length <= 1) return;
             currentImageIdx += direction;
             if (currentImageIdx < 0) currentImageIdx = currentProjectImages.length - 1;
             if (currentImageIdx >= currentProjectImages.length) currentImageIdx = 0;
             updateGalleryImage();
+            syncLightboxImage();
+        }
+
+        function syncLightboxImage() {
+            const lbImg = document.getElementById('lightboxImg');
+            const lbCounter = document.getElementById('lightboxCounter');
+            if (!lbImg || !currentProjectImages.length) return;
+            lbImg.src = currentProjectImages[currentImageIdx];
+            if (lbCounter) lbCounter.textContent = `${currentImageIdx + 1} / ${currentProjectImages.length}`;
         }
 
         // Fullscreen Lightbox Zoom
         function openLightbox() {
+            if (!currentProjectImages.length) return;
             const lb = document.getElementById('lightboxModal');
-            const lbImg = document.getElementById('lightboxImg');
-            lbImg.src = currentProjectImages[currentImageIdx];
+            if (history.state?.rahmanOverlay !== 'lightbox') {
+                history.pushState({ ...(history.state || {}), rahmanOverlay: 'lightbox' }, '', location.href);
+            }
+            syncLightboxImage();
             lb.classList.remove('hidden');
             setTimeout(() => lb.classList.remove('opacity-0'), 10);
         }
 
-        function closeLightbox() {
+        function hideLightbox() {
             const lb = document.getElementById('lightboxModal');
             lb.classList.add('opacity-0');
-            setTimeout(() => lb.classList.add('hidden'), 200);
+            setTimeout(() => {
+                lb.classList.add('hidden');
+                const projectModal = document.getElementById('projectModal');
+                document.body.style.overflow = projectModal && !projectModal.classList.contains('hidden') ? 'hidden' : '';
+            }, 200);
         }
+
+        function closeLightbox() {
+            if (history.state?.rahmanOverlay === 'lightbox') history.back();
+            else hideLightbox();
+        }
+
+        // Tombol Back Android/iPhone: tutup overlay paling atas terlebih dahulu.
+        window.addEventListener('popstate', event => {
+            const lightbox = document.getElementById('lightboxModal');
+            const projectModal = document.getElementById('projectModal');
+            if (lightbox && !lightbox.classList.contains('hidden')) {
+                hideLightbox();
+            } else if (projectModal && !projectModal.classList.contains('hidden')) {
+                hideProjectModal();
+            }
+        });
+
+        // Geser kiri/kanan pada area foto untuk berpindah gambar (HP/tablet).
+        // Ambang 45px mencegah perpindahan karena sentuhan kecil.
+        function enableGallerySwipe(elementId) {
+            const area = document.getElementById(elementId);
+            if (!area) return;
+            let startX = 0;
+            let startY = 0;
+            area.addEventListener('touchstart', event => {
+                if (!event.touches || event.touches.length !== 1) return;
+                startX = event.touches[0].clientX;
+                startY = event.touches[0].clientY;
+            }, { passive: true });
+            area.addEventListener('touchend', event => {
+                if (!event.changedTouches || event.changedTouches.length !== 1) return;
+                const dx = event.changedTouches[0].clientX - startX;
+                const dy = event.changedTouches[0].clientY - startY;
+                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                    slideGallery(dx < 0 ? 1 : -1);
+                }
+            }, { passive: true });
+        }
+
+        enableGallerySwipe('gallerySwipeArea');
+        enableGallerySwipe('lightboxModal');
+
+        // Navigasi keyboard saat detail proyek/lightbox sedang terbuka.
+        document.addEventListener('keydown', event => {
+            const lightbox = document.getElementById('lightboxModal');
+            const projectModal = document.getElementById('projectModal');
+            if (lightbox && !lightbox.classList.contains('hidden')) {
+                if (event.key === 'ArrowLeft') slideGallery(-1);
+                if (event.key === 'ArrowRight') slideGallery(1);
+                if (event.key === 'Escape') closeLightbox();
+            } else if (projectModal && !projectModal.classList.contains('hidden')) {
+                if (event.key === 'ArrowLeft') slideGallery(-1);
+                if (event.key === 'ArrowRight') slideGallery(1);
+            }
+        });
 
         /* ================= 4. SUPABASE DATABASE & AUTHENTICATION ================= */
         const SUPABASE_URL = 'https://etevleoidsrdehnmcklr.supabase.co';
